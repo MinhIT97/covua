@@ -1,0 +1,85 @@
+# =====================================================================
+# Chess Academy 3D (covua) - Production Docker Compose
+# Cổng mặc định: Web HTTP = 8097 (tránh xung đột 8080/8081/8085)
+# =====================================================================
+
+name: covua
+
+services:
+  # -------------------------------------------------------------------
+  # App: Next.js 15 Standalone (3D Board + Stockfish 19 WASM)
+  # -------------------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: covua-app:latest
+    container_name: covua-app
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: "0.0.0.0"
+      NEXT_TELEMETRY_DISABLED: "1"
+    networks:
+      - covua-network
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  # -------------------------------------------------------------------
+  # Nginx: Reverse Proxy + Static/WASM Cache + Gzip
+  # -------------------------------------------------------------------
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: covua-nginx
+    ports:
+      - "${APP_HTTP_PORT:-8097}:80"
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./docker/nginx/security-headers.conf:/etc/nginx/security-headers.conf:ro
+    networks:
+      - covua-network
+    depends_on:
+      app:
+        condition: service_healthy
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  # -------------------------------------------------------------------
+  # Cloudflare Tunnel (opt-in qua --profile tunnel)
+  # Chỉ bật khi có token RIÊNG cho covua
+  # -------------------------------------------------------------------
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: covua-cloudflared
+    profiles:
+      - tunnel
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    networks:
+      - covua-network
+    depends_on:
+      nginx:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  covua-network:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: ${DOCKER_SUBNET:-172.16.42.0/24}

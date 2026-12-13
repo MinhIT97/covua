@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #151719;
+  --bg-surface: #202426;
+  --bg-elevated: #282c2f;
+  --text-primary: #f2ebdd;
+  --text-secondary: #a7a298;
+  --accent-wood: #b58b62;
+  --accent-gold: #c6a56b;
+  --accent-green: #8eaa83;
+  --accent-danger: #c26b63;
+  --border-subtle: rgba(242, 235, 221, 0.09);
+  --border-strong: rgba(198, 165, 107, 0.35);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-primary);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-wood: var(--accent-wood);
+  --color-gold: var(--accent-gold);
+  --color-sage: var(--accent-green);
+  --color-crimson: var(--accent-danger);
+
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #151719;
+  color: #f2ebdd;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #151719;
+  color: #f2ebdd;
+  overflow-x: hidden;
+}
+
+/* Subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #151719;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f3538;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #434a4e;
+}
+
+.academy-panel {
+  background-color: #202426;
+  border: 1px solid rgba(242, 235, 221, 0.09);
+  border-radius: 6px;
+}
+
+.academy-panel-elevated {
+  background-color: #282c2f;
+  border: 1px solid rgba(242, 235, 221, 0.12);
+  border-radius: 6px;
 }

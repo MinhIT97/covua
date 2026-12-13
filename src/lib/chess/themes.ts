@@ -1,0 +1,70 @@
+import { BoardTheme, BoardThemeId, PieceSkin, PieceSkinId } from "@/types/chess";
+
+export const BOARD_THEMES: Record<BoardThemeId, BoardTheme> = {
+  "walnut-maple": {
+    id: "walnut-maple",
+    name: "Walnut & Maple",
+    description: "Classic European tournament cabinet in warm American walnut and figured maple.",
+    lightSquare: "#DFC9A6",
+    darkSquare: "#7B5338",
+    frameWood: "#472E1E",
+    frameAccent: "#C6A56B",
+    unlockLevel: 1,
+  },
+  "ebony-boxwood": {
+    id: "ebony-boxwood",
+    name: "Ebony & Boxwood",
+    description: "Deep matte ebony contrasting with pale satin boxwood and brass inlays.",
+    lightSquare: "#E8D9BE",
+    darkSquare: "#2D2926",
+    frameWood: "#1E1B19",
+    frameAccent: "#C6A56B",
+    unlockLevel: 2,
+  },
+  "olive-cream": {
+    id: "olive-cream",
+    name: "Academy Olive & Cream",
+    description: "Muted sagewood board inspired by our Academy study palette.",
+    lightSquare: "#EAE3D2",
+    darkSquare: "#5C6E58",
+    frameWood: "#2A302B",
+    frameAccent: "#C6A56B",
+    unlockLevel: 3,
+  },
+};
+
+export const PIECE_SKINS: Record<PieceSkinId, PieceSkin> = {
+  "tournament-staunton": {
+    id: "tournament-staunton",
+    name: "Tournament Staunton",
+    description: "Traditional weighted boxwood & ebonized rosewood with satin oil finish.",
+    whiteColor: "#EDE1C9",
+    blackColor: "#26211E",
+    whiteRoughness: 0.34,
+    blackRoughness: 0.28,
+    metalness: 0.04,
+    unlockLevel: 1,
+  },
+  "rosewood-ivory": {
+    id: "rosewood-ivory",
+    name: "Rosewood & Warm Ivory",
+    description: "Rich reddish-brown Indian rosewood paired with aged cream ivory.",
+    whiteColor: "#F2EBDD",
+    blackColor: "#54271D",
+    whiteRoughness: 0.26,
+    blackRoughness: 0.25,
+    metalness: 0.06,
+    unlockLevel: 2,
+  },
+  "obsidian-gold": {
+    id: "obsidian-gold",
+    name: "Obsidian & Brushed Gold",
+    description: "Collector edition polished obsidian pieces with warm champagne bronze highlights.",
+    whiteColor: "#D8C39A",
+    blackColor: "#1B1D20",
+    whiteRoughness: 0.22,
+    blackRoughness: 0.18,
+    metalness: 0.28,
+    unlockLevel: 4,
+  },
+};
