@@ -116,7 +116,7 @@ export const ChessStage: React.FC<ChessStageProps> = ({
             onChange={(e) => setPieceSkin(e.target.value as PieceSkinId)}
             aria-label={locale === "vi" ? "Chất liệu quân cờ" : "Piece Material"}
             title={locale === "vi" ? "Đổi chất liệu quân cờ" : "Change Piece Material"}
-            className="max-w-[140px] rounded-[4px] border border-foreground/15 bg-surface px-2 py-1 text-[11px] font-medium text-foreground focus:border-gold focus:outline-none sm:max-w-[175px] sm:text-xs"
+            className="max-w-[120px] truncate rounded-[4px] border border-foreground/15 bg-surface px-2 py-1 text-[11px] font-medium text-foreground focus:border-gold focus:outline-none sm:max-w-[148px] sm:text-xs"
           >
             {(Object.keys(PIECE_SKINS) as PieceSkinId[]).map((id) => {
               const s = PIECE_SKINS[id];

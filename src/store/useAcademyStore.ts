@@ -32,7 +32,7 @@ interface AcademyState {
   pieceSkin: PieceSkinId;
 
   setLocale: (locale: Locale) => void;
-  setUiTheme: (theme: UiThemeId, syncBoard?: boolean) => void;
+  setUiTheme: (theme: UiThemeId) => void;
   setBoardMode: (mode: "3d" | "2d") => void;
   setShowCoordinates: (show: boolean) => void;
   setBoardTheme: (theme: BoardThemeId) => void;
@@ -98,14 +98,7 @@ export const useAcademyStore = create<AcademyState>()(
       pieceSkin: "tournament-staunton",
 
       setLocale: (locale) => set({ locale }),
-      setUiTheme: (uiTheme, syncBoard = false) => {
-        if (syncBoard) {
-          // Optional quick match with recommended board/piece set handled by caller or lookup
-          set({ uiTheme });
-        } else {
-          set({ uiTheme });
-        }
-      },
+      setUiTheme: (uiTheme) => set({ uiTheme }),
       setBoardMode: (boardMode) => set({ boardMode }),
       setShowCoordinates: (showCoordinates) => set({ showCoordinates }),
       setBoardTheme: (boardTheme) => set({ boardTheme }),
@@ -176,20 +169,38 @@ export const useAcademyStore = create<AcademyState>()(
     }),
     {
       name: "chess-academy-3d-v1",
-      onRehydrateStorage: () => (state) => {
-        if (!state) return;
-        if (!(state.uiTheme in UI_THEMES)) {
-          state.uiTheme = "imperial-gold";
-        }
-        if (!(state.boardTheme in BOARD_THEMES)) {
-          state.boardTheme = "walnut-maple";
-        }
-        if (!(state.pieceSkin in PIECE_SKINS)) {
-          state.pieceSkin = "tournament-staunton";
-        }
-        if (state.locale !== "en" && state.locale !== "vi") {
-          state.locale = "en";
-        }
+      merge: (persistedState, currentState) => {
+        const p = (persistedState as Partial<AcademyState>) ?? {};
+        return {
+          ...currentState,
+          ...p,
+          locale: p.locale === "en" || p.locale === "vi" ? p.locale : currentState.locale,
+          uiTheme: p.uiTheme && p.uiTheme in UI_THEMES ? p.uiTheme : currentState.uiTheme,
+          boardTheme:
+            p.boardTheme && p.boardTheme in BOARD_THEMES
+              ? p.boardTheme
+              : currentState.boardTheme,
+          pieceSkin:
+            p.pieceSkin && p.pieceSkin in PIECE_SKINS
+              ? p.pieceSkin
+              : currentState.pieceSkin,
+          completedLessons: Array.isArray(p.completedLessons)
+            ? p.completedLessons
+            : currentState.completedLessons,
+          completedExercises:
+            p.completedExercises && typeof p.completedExercises === "object"
+              ? p.completedExercises
+              : currentState.completedExercises,
+          solvedPuzzles: Array.isArray(p.solvedPuzzles)
+            ? p.solvedPuzzles
+            : currentState.solvedPuzzles,
+          unlockedAchievements: Array.isArray(p.unlockedAchievements)
+            ? p.unlockedAchievements
+            : currentState.unlockedAchievements,
+          recentGames: Array.isArray(p.recentGames)
+            ? p.recentGames
+            : currentState.recentGames,
+        };
       },
     }
   )

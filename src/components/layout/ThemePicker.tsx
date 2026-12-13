@@ -79,7 +79,7 @@ export const ThemePicker: React.FC = () => {
       </button>
 
       {open && (
-        <div className="academy-panel-elevated fixed right-3 top-14 z-50 flex max-h-[82vh] w-[calc(100vw-24px)] max-w-[372px] flex-col overflow-hidden sm:absolute sm:right-0 sm:top-10 sm:w-[372px]">
+        <div className="academy-panel-elevated fixed right-3 top-14 z-50 flex max-h-[82vh] w-[calc(100vw-24px)] max-w-[400px] flex-col overflow-hidden sm:absolute sm:right-0 sm:top-10 sm:w-[400px]">
           <div className="flex shrink-0 items-center justify-between border-b border-foreground/10 px-4 py-3">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-gold" />
@@ -157,7 +157,7 @@ export const ThemePicker: React.FC = () => {
             <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted">
               {locale === "vi" ? "Gỗ bàn cờ" : "Board Wood"}
             </div>
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="grid grid-cols-3 gap-1.5">
               {(Object.keys(BOARD_THEMES) as BoardThemeId[]).map((id) => {
                 const b = BOARD_THEMES[id];
                 const active = boardTheme === id;
@@ -167,13 +167,13 @@ export const ThemePicker: React.FC = () => {
                     type="button"
                     onClick={() => setBoardTheme(id)}
                     title={b.name}
-                    className={`flex flex-col items-center gap-1 rounded-[5px] border p-1.5 transition ${
+                    className={`flex items-center gap-2 rounded-[5px] border px-2 py-1.5 text-left transition ${
                       active
                         ? "border-gold bg-surface"
                         : "border-foreground/10 bg-inset hover:border-foreground/25"
                     }`}
                   >
-                    <div className="flex h-6 w-full overflow-hidden rounded-[3px] border border-foreground/20">
+                    <div className="flex h-5 w-5 shrink-0 overflow-hidden rounded-[3px] border border-foreground/20">
                       <span
                         className="h-full w-1/2"
                         style={{ backgroundColor: b.lightSquare }}
@@ -183,7 +183,7 @@ export const ThemePicker: React.FC = () => {
                         style={{ backgroundColor: b.darkSquare }}
                       />
                     </div>
-                    <span className="w-full truncate text-center text-[10px] text-muted">
+                    <span className="truncate text-[11px] font-medium text-foreground">
                       {SHORT_BOARD_NAMES[id]}
                     </span>
                   </button>

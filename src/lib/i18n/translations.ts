@@ -448,5 +448,5 @@ export const TRANSLATIONS = {
 } as const;
 
 export function getT(locale: Locale) {
-  return TRANSLATIONS[locale];
+  return TRANSLATIONS[locale] ?? TRANSLATIONS.en;
 }
