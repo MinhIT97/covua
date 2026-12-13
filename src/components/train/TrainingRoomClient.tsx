@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Chess } from "chess.js";
@@ -167,14 +167,14 @@ export const TrainingRoomClient: React.FC = () => {
     <div className="mx-auto flex w-full max-w-[1600px] flex-col px-4 py-2.5 sm:px-6 lg:min-h-0 lg:flex-1 lg:overflow-hidden">
       <div className="mb-2 flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex items-baseline gap-3">
-          <h1 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+          <h1 className="font-serif text-2xl font-semibold text-foreground">
             {t.train.title}
           </h1>
-          <span className="hidden text-[11px] uppercase tracking-[0.14em] text-[#C6A56B] sm:inline">
+          <span className="hidden text-[11px] uppercase tracking-[0.14em] text-gold sm:inline">
             {t.train.eyebrow}
           </span>
         </div>
-        <div className="font-mono text-xs text-[#8EAA83]">
+        <div className="font-mono text-xs text-sage">
           {solvedPuzzles.length} / {allPuzzles.length} {t.train.solvedCounter}
         </div>
       </div>
@@ -191,8 +191,8 @@ export const TrainingRoomClient: React.FC = () => {
             }}
             className={`rounded-[5px] px-3 py-1.5 text-xs font-medium transition ${
               categoryFilter === cat
-                ? "bg-[#C6A56B] text-[#151719]"
-                : "border border-[#F2EBDD]/10 bg-[#202426] text-[#A7A298] hover:text-[#F2EBDD]"
+                ? "bg-gold text-gold-contrast"
+                : "border border-foreground/10 bg-surface text-muted hover:text-foreground"
             }`}
           >
             {cat === "All"
@@ -224,20 +224,20 @@ export const TrainingRoomClient: React.FC = () => {
           <div className="academy-panel flex flex-1 flex-col justify-between p-5">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#282C2F] px-2.5 py-1 text-xs font-medium text-[#C6A56B]">
+                <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-elevated px-2.5 py-1 text-xs font-medium text-gold">
                   <Swords className="h-3.5 w-3.5" />
                   {translatePuzzleCategory(puzzle.category, locale)}
                 </span>
-                <span className="font-mono text-xs text-[#A7A298]">
+                <span className="font-mono text-xs text-muted">
                   {puzzle.rating} ·{" "}
                   {translatePuzzleDifficulty(puzzle.difficulty, locale)}
                 </span>
               </div>
 
-              <h2 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+              <h2 className="font-serif text-2xl font-semibold text-foreground">
                 {puzzle.title}
               </h2>
-              <p className="text-sm leading-relaxed text-[#A7A298]">
+              <p className="text-sm leading-relaxed text-muted">
                 {puzzle.description}
               </p>
 
@@ -246,7 +246,7 @@ export const TrainingRoomClient: React.FC = () => {
                   type="button"
                   onClick={() => setHintTier((tier) => Math.min(3, tier + 1))}
                   disabled={hintTier >= 3 || status === "solved"}
-                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#C6A56B]/35 bg-[#282C2F] px-3 py-2 text-xs font-semibold text-[#C6A56B] disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-gold/35 bg-elevated px-3 py-2 text-xs font-semibold text-gold disabled:opacity-40"
                 >
                   <HelpCircle className="h-3.5 w-3.5" />
                   {hintTier === 0
@@ -267,7 +267,7 @@ export const TrainingRoomClient: React.FC = () => {
                     setStatus("playing");
                     setFeedback("");
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#F2EBDD]/15 bg-[#202426] px-3 py-2 text-xs text-[#F2EBDD]"
+                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-foreground/15 bg-surface px-3 py-2 text-xs text-foreground"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   {t.train.reset}
@@ -275,14 +275,14 @@ export const TrainingRoomClient: React.FC = () => {
               </div>
 
               {hintTier > 0 && (
-                <div className="space-y-2 rounded-[5px] border border-[#C6A56B]/30 bg-[#1B1E21] p-3.5 text-xs text-[#F2EBDD]">
-                  <div className="flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#C6A56B]">
+                <div className="space-y-2 rounded-[5px] border border-gold/30 bg-inset p-3.5 text-xs text-foreground">
+                  <div className="flex items-center gap-1.5 font-semibold uppercase tracking-wider text-gold">
                     <Sparkles className="h-3.5 w-3.5" />
                     {t.train.progressiveHints}
                   </div>
                   {puzzle.hints.slice(0, hintTier).map((h, i) => (
                     <p key={i} className="leading-relaxed">
-                      <span className="font-mono text-[#C6A56B]">
+                      <span className="font-mono text-gold">
                         #{i + 1}:
                       </span>{" "}
                       {h}
@@ -295,36 +295,36 @@ export const TrainingRoomClient: React.FC = () => {
                 <div
                   className={`rounded-[5px] border p-4 text-sm ${
                     status === "solved"
-                      ? "border-[#8EAA83]/50 bg-[#8EAA83]/15"
+                      ? "border-sage/50 bg-sage/15"
                       : status === "wrong"
-                        ? "border-[#C26B63]/50 bg-[#C26B63]/15"
-                        : "border-[#C6A56B]/40 bg-[#1B1E21]"
+                        ? "border-crimson/50 bg-crimson/15"
+                        : "border-gold/40 bg-inset"
                   }`}
                 >
                   <div className="mb-1 flex items-center gap-2 font-semibold">
                     {status === "solved" && (
                       <>
-                        <CheckCircle2 className="h-4 w-4 text-[#8EAA83]" />
-                        <span className="text-[#8EAA83]">
+                        <CheckCircle2 className="h-4 w-4 text-sage" />
+                        <span className="text-sage">
                           {t.train.solvedTitle}
                         </span>
                       </>
                     )}
                     {status === "wrong" && (
                       <>
-                        <XCircle className="h-4 w-4 text-[#C26B63]" />
-                        <span className="text-[#C26B63]">
+                        <XCircle className="h-4 w-4 text-crimson" />
+                        <span className="text-crimson">
                           {t.train.tryAgain}
                         </span>
                       </>
                     )}
                   </div>
-                  <p className="text-[#F2EBDD]/95">{feedback}</p>
+                  <p className="text-foreground/95">{feedback}</p>
                 </div>
               )}
             </div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[#F2EBDD]/10 pt-4">
+            <div className="mt-6 flex items-center justify-between border-t border-foreground/10 pt-4">
               <button
                 type="button"
                 onClick={() =>
@@ -333,11 +333,11 @@ export const TrainingRoomClient: React.FC = () => {
                       (i - 1 + filteredPuzzles.length) % filteredPuzzles.length
                   )
                 }
-                className="rounded-[5px] border border-[#F2EBDD]/15 bg-[#202426] px-3.5 py-2 text-xs text-[#F2EBDD]"
+                className="rounded-[5px] border border-foreground/15 bg-surface px-3.5 py-2 text-xs text-foreground"
               >
                 {t.train.prev}
               </button>
-              <span className="font-mono text-xs text-[#A7A298]">
+              <span className="font-mono text-xs text-muted">
                 {puzzleIdx + 1} / {filteredPuzzles.length}
               </span>
               <button
@@ -345,7 +345,7 @@ export const TrainingRoomClient: React.FC = () => {
                 onClick={() =>
                   setPuzzleIdx((i) => (i + 1) % filteredPuzzles.length)
                 }
-                className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#C6A56B] px-4 py-2 text-xs font-semibold text-[#151719]"
+                className="inline-flex items-center gap-1.5 rounded-[5px] bg-gold px-4 py-2 text-xs font-semibold text-gold-contrast"
               >
                 {t.train.nextPuzzle}
                 <ArrowRight className="h-3.5 w-3.5" />

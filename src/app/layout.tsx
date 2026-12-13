@@ -10,6 +10,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "./globals.css";
+import { ThemeSync } from "@/components/layout/ThemeSync";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -40,7 +41,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi">
-      <body className="min-h-screen bg-[#151719] text-[#F2EBDD] font-sans antialiased selection:bg-[#C6A56B]/30 selection:text-[#F2EBDD]">
+      <body className="min-h-screen bg-background text-foreground font-sans antialiased selection:bg-gold/30 selection:text-foreground">
+        <ThemeSync />
         {children}
       </body>
     </html>

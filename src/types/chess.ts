@@ -1,4 +1,11 @@
 export type Locale = "en" | "vi";
+export type UiThemeId =
+  | "imperial-gold"
+  | "charcoal-gold"
+  | "royal-navy"
+  | "emerald-salon"
+  | "espresso-bronze"
+  | "ivory-atelier";
 export type PieceColor = "w" | "b";
 export type PieceType = "p" | "n" | "b" | "r" | "q" | "k";
 
@@ -13,8 +20,26 @@ export interface PieceData {
 
 export type BoardMap = Partial<Record<Square, PieceData>>;
 
-export type BoardThemeId = "walnut-maple" | "ebony-boxwood" | "olive-cream";
-export type PieceSkinId = "tournament-staunton" | "rosewood-ivory" | "obsidian-gold";
+export type BoardThemeId =
+  | "walnut-maple"
+  | "ebony-boxwood"
+  | "olive-cream"
+  | "mahogany-cream"
+  | "nordic-slate";
+export type PieceSkinId =
+  | "tournament-staunton"
+  | "rosewood-ivory"
+  | "marble-carrara"
+  | "obsidian-gold"
+  | "jade-alabaster"
+  | "crystal-quartz";
+
+export type PieceMaterialKind =
+  | "wood"
+  | "marble"
+  | "metal"
+  | "jade"
+  | "crystal";
 
 export interface BoardTheme {
   id: BoardThemeId;
@@ -30,12 +55,18 @@ export interface BoardTheme {
 export interface PieceSkin {
   id: PieceSkinId;
   name: string;
+  nameVi: string;
   description: string;
+  descriptionVi: string;
+  materialKind: PieceMaterialKind;
   whiteColor: string;
   blackColor: string;
   whiteRoughness: number;
   blackRoughness: number;
   metalness: number;
+  clearcoat: number;
+  transmission?: number;
+  envMapIntensity?: number;
   unlockLevel: number;
 }
 

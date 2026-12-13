@@ -1,27 +1,124 @@
 @import "tailwindcss";
 
-:root {
+:root,
+:root[data-ui-theme="imperial-gold"] {
+  --bg-primary: #0e0f12;
+  --bg-inset: #14161b;
+  --bg-surface: #1a1d24;
+  --bg-elevated: #232731;
+  --text-primary: #f6efe0;
+  --text-secondary: #aba395;
+  --accent-wood: #b98d5e;
+  --accent-gold: #d6b26b;
+  --accent-gold-light: #ecd094;
+  --accent-gold-deep: #a68240;
+  --accent-gold-contrast: #111216;
+  --accent-green: #8fb38a;
+  --accent-danger: #cc6e66;
+  --border-subtle: rgba(214, 178, 107, 0.16);
+  --border-strong: rgba(214, 178, 107, 0.45);
+}
+
+:root[data-ui-theme="charcoal-gold"] {
   --bg-primary: #151719;
+  --bg-inset: #1b1e21;
   --bg-surface: #202426;
   --bg-elevated: #282c2f;
   --text-primary: #f2ebdd;
   --text-secondary: #a7a298;
   --accent-wood: #b58b62;
   --accent-gold: #c6a56b;
+  --accent-gold-light: #dec28e;
+  --accent-gold-deep: #9c7c46;
+  --accent-gold-contrast: #151719;
   --accent-green: #8eaa83;
   --accent-danger: #c26b63;
-  --border-subtle: rgba(242, 235, 221, 0.09);
-  --border-strong: rgba(198, 165, 107, 0.35);
+  --border-subtle: rgba(242, 235, 221, 0.1);
+  --border-strong: rgba(198, 165, 107, 0.38);
 }
 
-@theme inline {
+:root[data-ui-theme="royal-navy"] {
+  --bg-primary: #0a101b;
+  --bg-inset: #0f1726;
+  --bg-surface: #141f33;
+  --bg-elevated: #1c2b44;
+  --text-primary: #f4f0e8;
+  --text-secondary: #9aa8be;
+  --accent-wood: #8fa4c4;
+  --accent-gold: #dcb972;
+  --accent-gold-light: #f0d59b;
+  --accent-gold-deep: #ac8843;
+  --accent-gold-contrast: #0a101b;
+  --accent-green: #7eb89a;
+  --accent-danger: #d4726a;
+  --border-subtle: rgba(220, 185, 114, 0.16);
+  --border-strong: rgba(220, 185, 114, 0.45);
+}
+
+:root[data-ui-theme="emerald-salon"] {
+  --bg-primary: #0b1410;
+  --bg-inset: #101d17;
+  --bg-surface: #15261e;
+  --bg-elevated: #1d3329;
+  --text-primary: #f3ede0;
+  --text-secondary: #99b0a4;
+  --accent-wood: #b58b62;
+  --accent-gold: #d5b16c;
+  --accent-gold-light: #ebd094;
+  --accent-gold-deep: #a5813e;
+  --accent-gold-contrast: #0b1410;
+  --accent-green: #8fc099;
+  --accent-danger: #cf736b;
+  --border-subtle: rgba(213, 177, 108, 0.16);
+  --border-strong: rgba(213, 177, 108, 0.45);
+}
+
+:root[data-ui-theme="espresso-bronze"] {
+  --bg-primary: #140e0c;
+  --bg-inset: #1b1310;
+  --bg-surface: #231915;
+  --bg-elevated: #2f221c;
+  --text-primary: #f6ede1;
+  --text-secondary: #b6a395;
+  --accent-wood: #b58b62;
+  --accent-gold: #d6a368;
+  --accent-gold-light: #ecc390;
+  --accent-gold-deep: #a6753f;
+  --accent-gold-contrast: #140e0c;
+  --accent-green: #95b084;
+  --accent-danger: #d17168;
+  --border-subtle: rgba(214, 163, 104, 0.16);
+  --border-strong: rgba(214, 163, 104, 0.45);
+}
+
+:root[data-ui-theme="ivory-atelier"] {
+  --bg-primary: #efe9dc;
+  --bg-inset: #e6dfcf;
+  --bg-surface: #faf7f0;
+  --bg-elevated: #e2d9c6;
+  --text-primary: #1e1b18;
+  --text-secondary: #5f584f;
+  --accent-wood: #8f6540;
+  --accent-gold: #9e7538;
+  --accent-gold-light: #b88c4a;
+  --accent-gold-deep: #7a5724;
+  --accent-gold-contrast: #faf7f0;
+  --accent-green: #4b7a53;
+  --accent-danger: #b34b44;
+  --border-subtle: rgba(158, 117, 56, 0.22);
+  --border-strong: rgba(158, 117, 56, 0.48);
+}
+
+@theme {
   --color-background: var(--bg-primary);
+  --color-inset: var(--bg-inset);
   --color-surface: var(--bg-surface);
   --color-elevated: var(--bg-elevated);
   --color-foreground: var(--text-primary);
   --color-muted: var(--text-secondary);
   --color-wood: var(--accent-wood);
   --color-gold: var(--accent-gold);
+  --color-gold-contrast: var(--accent-gold-contrast);
   --color-sage: var(--accent-green);
   --color-crimson: var(--accent-danger);
 
@@ -32,15 +129,21 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #151719;
-  color: #f2ebdd;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 body {
-  background-color: #151719;
-  color: #f2ebdd;
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(
+    ellipse 85% 55% at 50% 0%,
+    color-mix(in srgb, var(--accent-gold) 7%, transparent),
+    transparent 70%
+  );
+  color: var(--text-primary);
   font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.2s ease;
 }
 
 /* Subtle architectural scrollbar */
@@ -49,26 +152,53 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #151719;
+  background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2f3538;
+  background: color-mix(in srgb, var(--text-secondary) 30%, transparent);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #434a4e;
+  background: color-mix(in srgb, var(--text-secondary) 48%, transparent);
 }
 
+/* Royal double-bezel satin surface */
 .academy-panel {
-  background-color: #202426;
-  border: 1px solid rgba(242, 235, 221, 0.09);
-  border-radius: 6px;
-  box-shadow: inset 0 1px 0 rgba(242, 235, 221, 0.03);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--accent-gold) 4.5%, var(--bg-surface)) 0%,
+    var(--bg-surface) 55%
+  );
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--accent-gold) 14%, transparent),
+    0 8px 24px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.25s ease, border-color 0.2s ease;
 }
 
 .academy-panel-elevated {
-  background-color: #282c2f;
-  border: 1px solid rgba(242, 235, 221, 0.12);
-  border-radius: 6px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--accent-gold) 7%, var(--bg-elevated)) 0%,
+    var(--bg-elevated) 60%
+  );
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--accent-gold) 22%, transparent),
+    0 18px 42px rgba(0, 0, 0, 0.48);
+}
+
+/* Brushed 24K champagne gold pill/button accent */
+.bg-gold {
+  background: linear-gradient(
+    135deg,
+    var(--accent-gold-light) 0%,
+    var(--accent-gold) 55%,
+    var(--accent-gold-deep) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 3px 12px color-mix(in srgb, var(--accent-gold) 22%, transparent);
 }

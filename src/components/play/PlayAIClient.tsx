@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -564,10 +564,10 @@ export const PlayAIClient: React.FC = () => {
       {/* Header & Settings Bar */}
       <div className="mb-2.5 flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex items-baseline gap-2.5">
-          <h1 className="whitespace-nowrap font-serif text-xl font-semibold text-[#F2EBDD] sm:text-2xl">
+          <h1 className="whitespace-nowrap font-serif text-xl font-semibold text-foreground sm:text-2xl">
             {t.play.title}
           </h1>
-          <span className="hidden whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-[#C6A56B] xl:inline">
+          <span className="hidden whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-gold xl:inline">
             {t.play.eyebrow}
           </span>
         </div>
@@ -580,8 +580,8 @@ export const PlayAIClient: React.FC = () => {
               onClick={() => setDifficulty(d)}
               className={`whitespace-nowrap rounded-[5px] px-2.5 py-1 text-xs font-medium transition ${
                 difficulty === d
-                  ? "bg-[#C6A56B] text-[#151719]"
-                  : "border border-[#F2EBDD]/10 bg-[#202426] text-[#A7A298] hover:text-[#F2EBDD]"
+                  ? "bg-gold text-gold-contrast"
+                  : "border border-foreground/10 bg-surface text-muted hover:text-foreground"
               }`}
               title={`${t.play.difficulties[d].desc} (${DIFFICULTY_ELOS[d]})`}
             >
@@ -596,7 +596,7 @@ export const PlayAIClient: React.FC = () => {
               setPlayerColor(c);
               handleRestart(c, timeLimitSec);
             }}
-            className="rounded-[5px] border border-[#F2EBDD]/15 bg-[#202426] px-2.5 py-1.5 text-xs text-[#F2EBDD]"
+            className="rounded-[5px] border border-foreground/15 bg-surface px-2.5 py-1.5 text-xs text-foreground"
           >
             <option value="w">{t.play.playWhite}</option>
             <option value="b">{t.play.playBlack}</option>
@@ -609,7 +609,7 @@ export const PlayAIClient: React.FC = () => {
               setTimeLimitSec(tl);
               handleRestart(playerColor, tl);
             }}
-            className="rounded-[5px] border border-[#F2EBDD]/15 bg-[#202426] px-2.5 py-1.5 text-xs text-[#F2EBDD]"
+            className="rounded-[5px] border border-foreground/15 bg-surface px-2.5 py-1.5 text-xs text-foreground"
           >
             <option value={600}>{t.play.min10}</option>
             <option value={300}>{t.play.min5}</option>
@@ -623,26 +623,26 @@ export const PlayAIClient: React.FC = () => {
           {/* Opponent Info & Clock */}
           <div className="academy-panel flex shrink-0 items-center justify-between px-3.5 py-1.5">
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#282C2F] text-[#C6A56B]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-elevated text-gold">
                 <Cpu className="h-4 w-4" />
               </div>
               <div>
-                <div className="text-sm font-semibold text-[#F2EBDD]">
+                <div className="text-sm font-semibold text-foreground">
                   Stockfish · {t.play.difficulties[difficulty].label}{" "}
-                  <span className="font-mono text-xs text-[#A7A298]">
+                  <span className="font-mono text-xs text-muted">
                     ({DIFFICULTY_ELOS[difficulty]})
                   </span>
                 </div>
-                <div className="flex items-center gap-1 text-xs text-[#A7A298]">
+                <div className="flex items-center gap-1 text-xs text-muted">
                   {(playerColor === "w" ? capturedByBlack : capturedByWhite).map(
                     (pt, idx) => (
-                      <span key={idx} className="text-sm text-[#F2EBDD]">
+                      <span key={idx} className="text-sm text-foreground">
                         {PIECE_UNICODE[playerColor][pt]}
                       </span>
                     )
                   )}
                   {isAiThinking && (
-                    <span className="ml-2 text-[#C6A56B]">
+                    <span className="ml-2 text-gold">
                       {t.play.calculating}
                     </span>
                   )}
@@ -650,8 +650,8 @@ export const PlayAIClient: React.FC = () => {
               </div>
             </div>
             {timeLimitSec > 0 && (
-              <div className="flex items-center gap-1.5 rounded-[4px] bg-[#151719] px-3 py-1 font-mono text-sm font-semibold text-[#F2EBDD]">
-                <Clock className="h-3.5 w-3.5 text-[#A7A298]" />
+              <div className="flex items-center gap-1.5 rounded-[4px] bg-background px-3 py-1 font-mono text-sm font-semibold text-foreground">
+                <Clock className="h-3.5 w-3.5 text-muted" />
                 {formatClock(playerColor === "w" ? blackClock : whiteClock)}
               </div>
             )}
@@ -684,14 +684,14 @@ export const PlayAIClient: React.FC = () => {
           {/* Player Info & Clock */}
           <div className="academy-panel flex shrink-0 items-center justify-between px-3.5 py-1.5">
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#C6A56B]/20 font-serif text-lg text-[#C6A56B]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-gold/20 font-serif text-lg text-gold">
                 {playerColor === "w" ? "♔" : "♚"}
               </div>
               <div>
-                <div className="text-sm font-semibold text-[#F2EBDD]">
+                <div className="text-sm font-semibold text-foreground">
                   {playerColor === "w" ? t.play.youWhite : t.play.youBlack}
                   {materialDiff !== 0 && (
-                    <span className="ml-2 font-mono text-xs text-[#8EAA83]">
+                    <span className="ml-2 font-mono text-xs text-sage">
                       {materialDiff > 0 && playerColor === "w"
                         ? `+${materialDiff}`
                         : materialDiff < 0 && playerColor === "b"
@@ -703,7 +703,7 @@ export const PlayAIClient: React.FC = () => {
                 <div className="flex items-center gap-1 text-xs">
                   {(playerColor === "w" ? capturedByWhite : capturedByBlack).map(
                     (pt, idx) => (
-                      <span key={idx} className="text-sm text-[#A7A298]">
+                      <span key={idx} className="text-sm text-muted">
                         {PIECE_UNICODE[playerColor === "w" ? "b" : "w"][pt]}
                       </span>
                     )
@@ -713,7 +713,7 @@ export const PlayAIClient: React.FC = () => {
             </div>
 
             {timeLimitSec > 0 && (
-              <div className="flex items-center gap-1.5 rounded-[4px] bg-[#151719] px-3 py-1 font-mono text-sm font-semibold text-[#C6A56B]">
+              <div className="flex items-center gap-1.5 rounded-[4px] bg-background px-3 py-1 font-mono text-sm font-semibold text-gold">
                 <Clock className="h-3.5 w-3.5" />
                 {formatClock(playerColor === "w" ? whiteClock : blackClock)}
               </div>
@@ -728,7 +728,7 @@ export const PlayAIClient: React.FC = () => {
               type="button"
               onClick={handleUndo}
               disabled={isAiThinking || moveLog.length === 0 || isGameOver}
-              className="flex flex-col items-center gap-1 rounded-[4px] bg-[#282C2F] py-2 text-xs text-[#F2EBDD] hover:bg-[#33383C] disabled:opacity-40"
+              className="flex flex-col items-center gap-1 rounded-[4px] bg-elevated py-2 text-xs text-foreground hover:bg-elevated/90 disabled:opacity-40"
             >
               <Undo2 className="h-4 w-4" />
               {t.play.undo}
@@ -736,7 +736,7 @@ export const PlayAIClient: React.FC = () => {
             <button
               type="button"
               onClick={() => setOrientation((o) => (o === "w" ? "b" : "w"))}
-              className="flex flex-col items-center gap-1 rounded-[4px] bg-[#282C2F] py-2 text-xs text-[#F2EBDD] hover:bg-[#33383C]"
+              className="flex flex-col items-center gap-1 rounded-[4px] bg-elevated py-2 text-xs text-foreground hover:bg-elevated/90"
             >
               <RotateCcw className="h-4 w-4" />
               {t.play.flip}
@@ -745,7 +745,7 @@ export const PlayAIClient: React.FC = () => {
               type="button"
               onClick={handleAskHint}
               disabled={isGameOver}
-              className="flex flex-col items-center gap-1 rounded-[4px] bg-[#282C2F] py-2 text-xs text-[#C6A56B] hover:bg-[#33383C] disabled:opacity-40"
+              className="flex flex-col items-center gap-1 rounded-[4px] bg-elevated py-2 text-xs text-gold hover:bg-elevated/90 disabled:opacity-40"
             >
               <HelpCircle className="h-4 w-4" />
               {t.play.hint}
@@ -757,7 +757,7 @@ export const PlayAIClient: React.FC = () => {
                   ? handleRestart(playerColor, timeLimitSec)
                   : setResignedBy(playerColor)
               }
-              className="flex flex-col items-center gap-1 rounded-[4px] bg-[#282C2F] py-2 text-xs text-[#C26B63] hover:bg-[#33383C]"
+              className="flex flex-col items-center gap-1 rounded-[4px] bg-elevated py-2 text-xs text-crimson hover:bg-elevated/90"
             >
               <Flag className="h-4 w-4" />
               {isGameOver ? t.play.newBtn : t.play.resign}
@@ -765,14 +765,14 @@ export const PlayAIClient: React.FC = () => {
           </div>
 
           <div className="academy-panel flex shrink-0 flex-col gap-2.5 p-3.5">
-            <div className="flex items-center justify-between border-b border-[#F2EBDD]/10 pb-2.5">
+            <div className="flex items-center justify-between border-b border-foreground/10 pb-2.5">
               <div className="flex items-center gap-2">
-                <Bot className="h-4 w-4 text-[#C6A56B]" />
-                <span className="font-serif text-lg font-semibold text-[#F2EBDD]">
+                <Bot className="h-4 w-4 text-gold" />
+                <span className="font-serif text-lg font-semibold text-foreground">
                   {t.play.tutorTitle}
                 </span>
               </div>
-              <span className="rounded-[4px] bg-[#151719] px-2 py-0.5 font-mono text-xs text-[#C6A56B]">
+              <span className="rounded-[4px] bg-background px-2 py-0.5 font-mono text-xs text-gold">
                 {t.play.evalLabel} {evalDisplay}
               </span>
             </div>
@@ -780,17 +780,17 @@ export const PlayAIClient: React.FC = () => {
             <div
               className={`rounded-[5px] border p-3 text-sm ${
                 activeInsight.quality === "great"
-                  ? "border-[#8EAA83]/45 bg-[#8EAA83]/10"
+                  ? "border-sage/45 bg-sage/10"
                   : activeInsight.quality === "mistake"
-                    ? "border-[#C26B63]/45 bg-[#C26B63]/10"
-                    : "border-[#F2EBDD]/10 bg-[#1B1E21]"
+                    ? "border-crimson/45 bg-crimson/10"
+                    : "border-foreground/10 bg-inset"
               }`}
             >
-              <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#C6A56B]">
+              <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-gold">
                 <Sparkles className="h-3.5 w-3.5" />
                 {activeInsight.headline}
               </div>
-              <p className="leading-relaxed text-[#F2EBDD]/95">
+              <p className="leading-relaxed text-foreground/95">
                 {activeInsight.explanation}
               </p>
             </div>
@@ -802,7 +802,7 @@ export const PlayAIClient: React.FC = () => {
                     key={q}
                     type="button"
                     onClick={() => void handleAskQuestion(q)}
-                    className="rounded-[4px] border border-[#F2EBDD]/10 bg-[#282C2F] px-2.5 py-1 text-[11px] text-[#A7A298] hover:text-[#F2EBDD]"
+                    className="rounded-[4px] border border-foreground/10 bg-elevated px-2.5 py-1 text-[11px] text-muted hover:text-foreground"
                   >
                     {q}
                   </button>
@@ -818,18 +818,18 @@ export const PlayAIClient: React.FC = () => {
               className="flex items-center gap-2"
             >
               <div className="relative flex-1">
-                <MessageSquare className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#A7A298]" />
+                <MessageSquare className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted" />
                 <input
                   value={tutorQuestion}
                   onChange={(e) => setTutorQuestion(e.target.value)}
                   placeholder={t.play.askPlaceholder}
-                  className="w-full rounded-[5px] border border-[#F2EBDD]/10 bg-[#151719] py-2 pl-8 pr-3 text-xs text-[#F2EBDD] placeholder:text-[#A7A298]/60 focus:border-[#C6A56B] focus:outline-none"
+                  className="w-full rounded-[5px] border border-foreground/10 bg-background py-2 pl-8 pr-3 text-xs text-foreground placeholder:text-muted/60 focus:border-gold focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                aria-label="Ask Tutor"
-                className="rounded-[5px] bg-[#C6A56B] p-2 text-[#151719]"
+                aria-label={locale === "vi" ? "Hỏi Gia Sư" : "Ask Tutor"}
+                className="rounded-[5px] bg-gold p-2 text-gold-contrast"
               >
                 <Send className="h-3.5 w-3.5" />
               </button>
@@ -838,16 +838,16 @@ export const PlayAIClient: React.FC = () => {
 
           <div className="academy-panel flex min-h-0 flex-1 flex-col p-3.5">
             <div className="mb-2 flex shrink-0 items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#A7A298]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted">
                 {t.play.moveHistory}
               </span>
-              <span className="font-mono text-xs text-[#A7A298]">
+              <span className="font-mono text-xs text-muted">
                 {moveLog.length} {t.play.ply}
               </span>
             </div>
-            <div className="min-h-[120px] flex-1 overflow-y-auto rounded-[4px] border border-[#F2EBDD]/10 bg-[#151719] p-2 font-mono text-xs">
+            <div className="min-h-[120px] flex-1 overflow-y-auto rounded-[4px] border border-foreground/10 bg-background p-2 font-mono text-xs">
               {movePairs.length === 0 ? (
-                <div className="p-3 text-center text-[#A7A298]">
+                <div className="p-3 text-center text-muted">
                   {t.play.movesEmpty}
                 </div>
               ) : (
@@ -855,13 +855,13 @@ export const PlayAIClient: React.FC = () => {
                   {movePairs.map((pair) => (
                     <div
                       key={pair.num}
-                      className="grid grid-cols-12 items-center rounded px-2 py-1 hover:bg-[#202426]"
+                      className="grid grid-cols-12 items-center rounded px-2 py-1 hover:bg-surface"
                     >
-                      <span className="col-span-2 text-[#A7A298]">
+                      <span className="col-span-2 text-muted">
                         {pair.num}.
                       </span>
-                      <span className="col-span-5 text-[#F2EBDD]">{pair.w}</span>
-                      <span className="col-span-5 text-[#A7A298]">
+                      <span className="col-span-5 text-foreground">{pair.w}</span>
+                      <span className="col-span-5 text-muted">
                         {pair.b ?? ""}
                       </span>
                     </div>
@@ -872,35 +872,35 @@ export const PlayAIClient: React.FC = () => {
           </div>
 
           {gameResultInfo && (
-            <div className="academy-panel-elevated shrink-0 border-[#C6A56B]/40 p-3.5">
-              <div className="flex items-center gap-2 text-[#C6A56B]">
+            <div className="academy-panel-elevated shrink-0 border-gold/40 p-3.5">
+              <div className="flex items-center gap-2 text-gold">
                 <Trophy className="h-5 w-5" />
-                <h2 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+                <h2 className="font-serif text-2xl font-semibold text-foreground">
                   {gameResultInfo.label}
                 </h2>
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-[4px] bg-[#151719] p-2">
-                  <div className="font-mono text-lg font-semibold text-[#8EAA83]">
+                <div className="rounded-[4px] bg-background p-2">
+                  <div className="font-mono text-lg font-semibold text-sage">
                     {accuracyPct}%
                   </div>
-                  <div className="text-[11px] text-[#A7A298]">
+                  <div className="text-[11px] text-muted">
                     {t.play.accuracy}
                   </div>
                 </div>
-                <div className="rounded-[4px] bg-[#151719] p-2">
-                  <div className="font-mono text-lg font-semibold text-[#F2EBDD]">
+                <div className="rounded-[4px] bg-background p-2">
+                  <div className="font-mono text-lg font-semibold text-foreground">
                     {goodMovesCount}
                   </div>
-                  <div className="text-[11px] text-[#A7A298]">
+                  <div className="text-[11px] text-muted">
                     {t.play.solidBest}
                   </div>
                 </div>
-                <div className="rounded-[4px] bg-[#151719] p-2">
-                  <div className="font-mono text-lg font-semibold text-[#C26B63]">
+                <div className="rounded-[4px] bg-background p-2">
+                  <div className="font-mono text-lg font-semibold text-crimson">
                     {mistakesCount}
                   </div>
-                  <div className="text-[11px] text-[#A7A298]">
+                  <div className="text-[11px] text-muted">
                     {t.play.mistakes}
                   </div>
                 </div>
@@ -909,13 +909,13 @@ export const PlayAIClient: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleRestart(playerColor, timeLimitSec)}
-                  className="flex-1 rounded-[5px] bg-[#C6A56B] py-2 text-xs font-semibold text-[#151719]"
+                  className="flex-1 rounded-[5px] bg-gold py-2 text-xs font-semibold text-gold-contrast"
                 >
                   {t.play.rematch}
                 </button>
                 <Link
                   href="/train"
-                  className="flex-1 rounded-[5px] border border-[#F2EBDD]/15 bg-[#202426] py-2 text-center text-xs font-medium text-[#F2EBDD]"
+                  className="flex-1 rounded-[5px] border border-foreground/15 bg-surface py-2 text-center text-xs font-medium text-foreground"
                 >
                   {t.play.trainingRoom}
                 </Link>
@@ -928,10 +928,10 @@ export const PlayAIClient: React.FC = () => {
       {pendingPromo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
           <div className="academy-panel-elevated w-full max-w-sm p-5">
-            <h2 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+            <h2 className="font-serif text-2xl font-semibold text-foreground">
               {t.play.promoteTitle}
             </h2>
-            <p className="mt-1 text-xs text-[#A7A298]">
+            <p className="mt-1 text-xs text-muted">
               {t.play.promoteDesc} {pendingPromo.to}:
             </p>
             <div className="mt-4 grid grid-cols-4 gap-2.5">
@@ -946,7 +946,7 @@ export const PlayAIClient: React.FC = () => {
                       promo
                     )
                   }
-                  className="flex flex-col items-center gap-1 rounded-[5px] border border-[#C6A56B]/30 bg-[#202426] py-3 text-3xl text-[#F2EBDD] hover:border-[#C6A56B] hover:bg-[#282C2F]"
+                  className="flex flex-col items-center gap-1 rounded-[5px] border border-gold/30 bg-surface py-3 text-3xl text-foreground hover:border-gold hover:bg-elevated"
                 >
                   <span>{PIECE_UNICODE[playerColor][promo]}</span>
                 </button>

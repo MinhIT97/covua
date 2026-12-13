@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Chess } from "chess.js";
@@ -154,13 +154,13 @@ export const HeroChessBoard: React.FC = () => {
         caption={customStatus ?? t.home.heroReady}
       />
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <div className="text-xs text-[#A7A298]">{t.home.heroTip}</div>
+        <div className="text-xs text-muted">{t.home.heroTip}</div>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setIsDemoRunning(true)}
             disabled={isDemoRunning}
-            className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#C6A56B]/35 bg-[#202426] px-3 py-1.5 text-xs font-medium text-[#C6A56B] transition hover:bg-[#282C2F] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-[5px] border border-gold/35 bg-surface px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-elevated disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
             {isDemoRunning ? t.home.playingShowcase : t.home.previewItalian}
@@ -168,7 +168,7 @@ export const HeroChessBoard: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#F2EBDD]/10 bg-[#202426] px-3 py-1.5 text-xs font-medium text-[#F2EBDD] transition hover:bg-[#282C2F]"
+            className="inline-flex items-center gap-1.5 rounded-[5px] border border-foreground/10 bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition hover:bg-elevated"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             {t.home.resetBoard}

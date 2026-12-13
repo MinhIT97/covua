@@ -1,19 +1,26 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo } from "react";
 import Link from "next/link";
-import { Award, Check, Flame, Palette, Swords, Trophy } from "lucide-react";
+import { Award, Check, Flame, Palette, Sparkles, Swords, Trophy } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { ChessStage } from "@/components/chess/ChessStage";
-import { BOARD_THEMES, PIECE_SKINS } from "@/lib/chess/themes";
+import {
+  BOARD_THEMES,
+  PIECE_SKINS,
+  UI_THEMES,
+  getUiThemeLabel,
+} from "@/lib/chess/themes";
 import { fenToBoardMap } from "@/lib/chess/sandboxRules";
 import { getT } from "@/lib/i18n/translations";
 import { computeLevelFromXp, useAcademyStore } from "@/store/useAcademyStore";
-import { BoardThemeId, PieceSkinId } from "@/types/chess";
+import { BoardThemeId, PieceSkinId, UiThemeId } from "@/types/chess";
 
 export default function DashboardPage() {
   const {
     locale,
+    uiTheme,
+    setUiTheme,
     xp,
     streakDays,
     completedLessons,
@@ -109,28 +116,28 @@ export default function DashboardPage() {
         ];
 
   return (
-    <div className="min-h-screen bg-[#151719] text-[#F2EBDD]">
+    <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <div className="text-xs uppercase tracking-[0.14em] text-[#C6A56B]">
+            <div className="text-xs uppercase tracking-[0.14em] text-gold">
               {t.dashboard.eyebrow}
             </div>
-            <h1 className="font-serif text-4xl font-semibold text-[#F2EBDD]">
+            <h1 className="font-serif text-4xl font-semibold text-foreground">
               {levelInfo.title} · {t.home.levelPrefix} {levelInfo.level}
             </h1>
           </div>
           <div className="flex items-center gap-3">
             <Link
               href="/learn"
-              className="rounded-[5px] bg-[#C6A56B] px-4 py-2 text-sm font-semibold text-[#151719]"
+              className="rounded-[5px] bg-gold px-4 py-2 text-sm font-semibold text-gold-contrast"
             >
               {t.dashboard.continueAcademy}
             </Link>
             <Link
               href="/play"
-              className="rounded-[5px] border border-[#F2EBDD]/15 bg-[#202426] px-4 py-2 text-sm font-medium text-[#F2EBDD]"
+              className="rounded-[5px] border border-foreground/15 bg-surface px-4 py-2 text-sm font-medium text-foreground"
             >
               {t.dashboard.playStockfish}
             </Link>
@@ -140,45 +147,45 @@ export default function DashboardPage() {
         {/* Top Stats Grid */}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           <div className="academy-panel p-4">
-            <div className="text-xs text-[#A7A298]">{t.dashboard.estElo}</div>
-            <div className="mt-1 font-mono text-2xl font-semibold text-[#C6A56B]">
+            <div className="text-xs text-muted">{t.dashboard.estElo}</div>
+            <div className="mt-1 font-mono text-2xl font-semibold text-gold">
               {estimatedElo}
             </div>
-            <div className="mt-1 text-xs text-[#A7A298]">
+            <div className="mt-1 text-xs text-muted">
               {t.dashboard.eloSub}
             </div>
           </div>
           <div className="academy-panel p-4">
-            <div className="text-xs text-[#A7A298]">
+            <div className="text-xs text-muted">
               {t.dashboard.lessonsDone}
             </div>
-            <div className="mt-1 font-mono text-2xl font-semibold text-[#F2EBDD]">
+            <div className="mt-1 font-mono text-2xl font-semibold text-foreground">
               {completedLessons.length} / 8
             </div>
-            <div className="mt-1 text-xs text-[#8EAA83]">
+            <div className="mt-1 text-xs text-sage">
               {t.dashboard.coreCurriculum}
             </div>
           </div>
           <div className="academy-panel p-4">
-            <div className="text-xs text-[#A7A298]">
+            <div className="text-xs text-muted">
               {t.dashboard.puzzlesSolved}
             </div>
-            <div className="mt-1 font-mono text-2xl font-semibold text-[#F2EBDD]">
+            <div className="mt-1 font-mono text-2xl font-semibold text-foreground">
               {solvedPuzzles.length}
             </div>
-            <div className="mt-1 text-xs text-[#A7A298]">
+            <div className="mt-1 text-xs text-muted">
               {t.dashboard.tacticalRoom}
             </div>
           </div>
           <div className="academy-panel p-4">
-            <div className="text-xs text-[#A7A298]">
+            <div className="text-xs text-muted">
               {t.dashboard.streakRecord}
             </div>
-            <div className="mt-1 flex items-center gap-2 font-mono text-2xl font-semibold text-[#8EAA83]">
+            <div className="mt-1 flex items-center gap-2 font-mono text-2xl font-semibold text-sage">
               <Flame className="h-5 w-5" />
               {streakDays}d
             </div>
-            <div className="mt-1 font-mono text-xs text-[#A7A298]">
+            <div className="mt-1 font-mono text-xs text-muted">
               {wins}W · {draws}D · {losses}L
             </div>
           </div>
@@ -187,17 +194,17 @@ export default function DashboardPage() {
         {/* XP Progress */}
         <div className="mt-6 academy-panel p-5">
           <div className="mb-2 flex items-center justify-between text-sm">
-            <span className="font-medium text-[#F2EBDD]">
+            <span className="font-medium text-foreground">
               {t.dashboard.xpProgress} ({xp} {t.dashboard.totalXp})
             </span>
-            <span className="font-mono text-xs text-[#C6A56B]">
+            <span className="font-mono text-xs text-gold">
               {levelInfo.currentLevelXp} / {levelInfo.nextLevelXp}{" "}
               {t.dashboard.toLevel} {levelInfo.level + 1}
             </span>
           </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#151719]">
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-background">
             <div
-              className="h-full bg-[#C6A56B] transition-all duration-300"
+              className="h-full bg-gold transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -208,8 +215,69 @@ export default function DashboardPage() {
           <div className="space-y-6 lg:col-span-5">
             <div className="academy-panel p-5">
               <div className="mb-4 flex items-center gap-2">
-                <Palette className="h-4 w-4 text-[#C6A56B]" />
-                <h2 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+                <Sparkles className="h-4 w-4 text-gold" />
+                <h2 className="font-serif text-2xl font-semibold text-foreground">
+                  {locale === "vi" ? "Tông Màu Giao Diện" : "UI Color Themes"}
+                </h2>
+              </div>
+              <div className="space-y-2.5">
+                {(Object.keys(UI_THEMES) as UiThemeId[]).map((id) => {
+                  const preset = UI_THEMES[id];
+                  const active = uiTheme === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => {
+                        setUiTheme(id);
+                        setBoardTheme(preset.recommendedBoard);
+                        setPieceSkin(preset.recommendedPiece);
+                      }}
+                      className={`flex w-full items-center justify-between rounded-[5px] border p-3 text-left transition ${
+                        active
+                          ? "border-gold bg-elevated"
+                          : "border-foreground/10 bg-inset hover:border-foreground/25"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-8 w-10 shrink-0 overflow-hidden rounded-[3px] border border-foreground/20">
+                          <span
+                            className="h-full w-1/3"
+                            style={{ backgroundColor: preset.bgPrimary }}
+                          />
+                          <span
+                            className="h-full w-1/3"
+                            style={{ backgroundColor: preset.bgSurface }}
+                          />
+                          <span
+                            className="h-full w-1/3"
+                            style={{ backgroundColor: preset.accentGold }}
+                          />
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold text-foreground">
+                            {getUiThemeLabel(preset, locale)}
+                          </div>
+                          <div className="text-xs text-muted">
+                            {locale === "vi"
+                              ? preset.descriptionVi
+                              : preset.description}
+                          </div>
+                        </div>
+                      </div>
+                      {active && (
+                        <Check className="h-4 w-4 shrink-0 text-gold" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="academy-panel p-5">
+              <div className="mb-4 flex items-center gap-2">
+                <Palette className="h-4 w-4 text-gold" />
+                <h2 className="font-serif text-2xl font-semibold text-foreground">
                   {t.dashboard.boardWoods}
                 </h2>
               </div>
@@ -224,12 +292,12 @@ export default function DashboardPage() {
                       onClick={() => setBoardTheme(id)}
                       className={`flex w-full items-center justify-between rounded-[5px] border p-3 text-left transition ${
                         active
-                          ? "border-[#C6A56B] bg-[#282C2F]"
-                          : "border-[#F2EBDD]/10 bg-[#1B1E21] hover:border-[#F2EBDD]/25"
+                          ? "border-gold bg-elevated"
+                          : "border-foreground/10 bg-inset hover:border-foreground/25"
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 overflow-hidden rounded-[3px] border border-[#F2EBDD]/20">
+                        <div className="flex h-8 w-8 overflow-hidden rounded-[3px] border border-foreground/20">
                           <span
                             className="h-full w-1/2"
                             style={{ backgroundColor: theme.lightSquare }}
@@ -240,16 +308,16 @@ export default function DashboardPage() {
                           />
                         </div>
                         <div>
-                          <div className="text-sm font-semibold text-[#F2EBDD]">
+                          <div className="text-sm font-semibold text-foreground">
                             {theme.name}
                           </div>
-                          <div className="text-xs text-[#A7A298]">
+                          <div className="text-xs text-muted">
                             {theme.description}
                           </div>
                         </div>
                       </div>
                       {active && (
-                        <Check className="h-4 w-4 shrink-0 text-[#C6A56B]" />
+                        <Check className="h-4 w-4 shrink-0 text-gold" />
                       )}
                     </button>
                   );
@@ -259,8 +327,8 @@ export default function DashboardPage() {
 
             <div className="academy-panel p-5">
               <div className="mb-4 flex items-center gap-2">
-                <Trophy className="h-4 w-4 text-[#C6A56B]" />
-                <h2 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+                <Trophy className="h-4 w-4 text-gold" />
+                <h2 className="font-serif text-2xl font-semibold text-foreground">
                   {t.dashboard.pieceFinishes}
                 </h2>
               </div>
@@ -275,12 +343,12 @@ export default function DashboardPage() {
                       onClick={() => setPieceSkin(id)}
                       className={`flex w-full items-center justify-between rounded-[5px] border p-3 text-left transition ${
                         active
-                          ? "border-[#C6A56B] bg-[#282C2F]"
-                          : "border-[#F2EBDD]/10 bg-[#1B1E21] hover:border-[#F2EBDD]/25"
+                          ? "border-gold bg-elevated"
+                          : "border-foreground/10 bg-inset hover:border-foreground/25"
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 overflow-hidden rounded-full border border-[#F2EBDD]/20">
+                        <div className="flex h-8 w-8 overflow-hidden rounded-full border border-foreground/20">
                           <span
                             className="h-full w-1/2"
                             style={{ backgroundColor: s.whiteColor }}
@@ -291,16 +359,16 @@ export default function DashboardPage() {
                           />
                         </div>
                         <div>
-                          <div className="text-sm font-semibold text-[#F2EBDD]">
-                            {s.name}
+                          <div className="text-sm font-semibold text-foreground">
+                            {locale === "vi" ? s.nameVi : s.name}
                           </div>
-                          <div className="text-xs text-[#A7A298]">
-                            {s.description}
+                          <div className="text-xs text-muted">
+                            {locale === "vi" ? s.descriptionVi : s.description}
                           </div>
                         </div>
                       </div>
                       {active && (
-                        <Check className="h-4 w-4 shrink-0 text-[#C6A56B]" />
+                        <Check className="h-4 w-4 shrink-0 text-gold" />
                       )}
                     </button>
                   );
@@ -322,8 +390,8 @@ export default function DashboardPage() {
         {/* Achievements */}
         <div className="mt-8 academy-panel p-5">
           <div className="mb-4 flex items-center gap-2">
-            <Award className="h-4 w-4 text-[#C6A56B]" />
-            <h2 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+            <Award className="h-4 w-4 text-gold" />
+            <h2 className="font-serif text-2xl font-semibold text-foreground">
               {t.dashboard.achievements}
             </h2>
           </div>
@@ -335,25 +403,25 @@ export default function DashboardPage() {
                   key={ach.id}
                   className={`rounded-[5px] border p-4 ${
                     unlocked
-                      ? "border-[#C6A56B]/40 bg-[#282C2F]"
-                      : "border-[#F2EBDD]/10 bg-[#1B1E21] opacity-60"
+                      ? "border-gold/40 bg-elevated"
+                      : "border-foreground/10 bg-inset opacity-60"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-serif text-lg font-semibold text-[#F2EBDD]">
+                    <span className="font-serif text-lg font-semibold text-foreground">
                       {ach.title}
                     </span>
                     {unlocked ? (
-                      <span className="rounded-[4px] bg-[#8EAA83]/20 px-2 py-0.5 text-[11px] font-medium text-[#8EAA83]">
+                      <span className="rounded-[4px] bg-sage/20 px-2 py-0.5 text-[11px] font-medium text-sage">
                         {t.dashboard.unlocked}
                       </span>
                     ) : (
-                      <span className="text-[11px] text-[#A7A298]">
+                      <span className="text-[11px] text-muted">
                         {t.dashboard.locked}
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs text-[#A7A298]">
+                  <p className="mt-1 text-xs text-muted">
                     {ach.description}
                   </p>
                 </div>
@@ -365,42 +433,42 @@ export default function DashboardPage() {
         {/* Daily Missions */}
         <div className="mt-6 academy-panel p-5">
           <div className="mb-3 flex items-center gap-2">
-            <Swords className="h-4 w-4 text-[#8EAA83]" />
-            <h2 className="font-serif text-xl font-semibold text-[#F2EBDD]">
+            <Swords className="h-4 w-4 text-sage" />
+            <h2 className="font-serif text-xl font-semibold text-foreground">
               {t.dashboard.missions}
             </h2>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            <div className="rounded-[5px] border border-[#F2EBDD]/10 bg-[#1B1E21] p-3.5 text-sm">
-              <div className="font-medium text-[#F2EBDD]">
+            <div className="rounded-[5px] border border-foreground/10 bg-inset p-3.5 text-sm">
+              <div className="font-medium text-foreground">
                 {locale === "vi"
                   ? "Hoàn thành 1 bài học quân cờ"
                   : "Complete a Piece Lesson"}
               </div>
-              <div className="mt-1 text-xs text-[#A7A298]">
+              <div className="mt-1 text-xs text-muted">
                 +100 XP ·{" "}
                 {completedLessons.length > 0
                   ? t.academy.completed
                   : "0/1"}
               </div>
             </div>
-            <div className="rounded-[5px] border border-[#F2EBDD]/10 bg-[#1B1E21] p-3.5 text-sm">
-              <div className="font-medium text-[#F2EBDD]">
+            <div className="rounded-[5px] border border-foreground/10 bg-inset p-3.5 text-sm">
+              <div className="font-medium text-foreground">
                 {locale === "vi"
                   ? "Giải 2 thế cờ chiến thuật"
                   : "Solve 2 Tactical Puzzles"}
               </div>
-              <div className="mt-1 text-xs text-[#A7A298]">
+              <div className="mt-1 text-xs text-muted">
                 +90 XP · {Math.min(2, solvedPuzzles.length)}/2
               </div>
             </div>
-            <div className="rounded-[5px] border border-[#F2EBDD]/10 bg-[#1B1E21] p-3.5 text-sm">
-              <div className="font-medium text-[#F2EBDD]">
+            <div className="rounded-[5px] border border-foreground/10 bg-inset p-3.5 text-sm">
+              <div className="font-medium text-foreground">
                 {locale === "vi"
                   ? "Đấu trọn 1 ván với Stockfish"
                   : "Finish a Match vs Stockfish"}
               </div>
-              <div className="mt-1 text-xs text-[#A7A298]">
+              <div className="mt-1 text-xs text-muted">
                 +70 XP · {recentGames.length > 0 ? t.academy.completed : "0/1"}
               </div>
             </div>

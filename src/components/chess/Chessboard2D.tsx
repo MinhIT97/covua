@@ -9,7 +9,7 @@ import {
   PieceType,
   Square,
 } from "@/types/chess";
-import { BOARD_THEMES, PIECE_SKINS } from "@/lib/chess/themes";
+import { getSafeBoardTheme, getSafePieceSkin } from "@/lib/chess/themes";
 import {
   FILES,
   RANKS,
@@ -75,8 +75,8 @@ export const Chessboard2D: React.FC<Chessboard2DProps> = ({
   pieceSkinId = "tournament-staunton",
   interactive = true,
 }) => {
-  const theme = BOARD_THEMES[boardThemeId];
-  const skin = PIECE_SKINS[pieceSkinId];
+  const theme = getSafeBoardTheme(boardThemeId);
+  const skin = getSafePieceSkin(pieceSkinId);
   const legalSet = new Set(legalMoves);
   const highlightSet = new Set(highlightSquares);
   const targetSet = new Set(targetSquares);
@@ -93,8 +93,8 @@ export const Chessboard2D: React.FC<Chessboard2DProps> = ({
 
   return (
     <div
-      className="flex h-full w-full items-center justify-center rounded-[6px] p-2 sm:p-3"
-      style={{ backgroundColor: "#151719", containerType: "size" }}
+      className="flex h-full w-full items-center justify-center rounded-[6px] bg-background p-2 sm:p-3"
+      style={{ containerType: "size" }}
     >
       <div
         className="aspect-square rounded-[4px] p-2 sm:p-3 shadow-2xl"

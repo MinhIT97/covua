@@ -3,14 +3,21 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
+  BOARD_THEMES,
+  PIECE_SKINS,
+  UI_THEMES,
+} from "@/lib/chess/themes";
+import {
   BoardThemeId,
   Locale,
   PieceSkinId,
   RecentGameRecord,
+  UiThemeId,
 } from "@/types/chess";
 
 interface AcademyState {
   locale: Locale;
+  uiTheme: UiThemeId;
   xp: number;
   streakDays: number;
   completedLessons: string[];
@@ -25,6 +32,7 @@ interface AcademyState {
   pieceSkin: PieceSkinId;
 
   setLocale: (locale: Locale) => void;
+  setUiTheme: (theme: UiThemeId, syncBoard?: boolean) => void;
   setBoardMode: (mode: "3d" | "2d") => void;
   setShowCoordinates: (show: boolean) => void;
   setBoardTheme: (theme: BoardThemeId) => void;
@@ -75,6 +83,7 @@ export const useAcademyStore = create<AcademyState>()(
   persist(
     (set, get) => ({
       locale: "en",
+      uiTheme: "imperial-gold",
       xp: 60,
       streakDays: 1,
       completedLessons: [],
@@ -89,6 +98,14 @@ export const useAcademyStore = create<AcademyState>()(
       pieceSkin: "tournament-staunton",
 
       setLocale: (locale) => set({ locale }),
+      setUiTheme: (uiTheme, syncBoard = false) => {
+        if (syncBoard) {
+          // Optional quick match with recommended board/piece set handled by caller or lookup
+          set({ uiTheme });
+        } else {
+          set({ uiTheme });
+        }
+      },
       setBoardMode: (boardMode) => set({ boardMode }),
       setShowCoordinates: (showCoordinates) => set({ showCoordinates }),
       setBoardTheme: (boardTheme) => set({ boardTheme }),
@@ -159,6 +176,21 @@ export const useAcademyStore = create<AcademyState>()(
     }),
     {
       name: "chess-academy-3d-v1",
+      onRehydrateStorage: () => (state) => {
+        if (!state) return;
+        if (!(state.uiTheme in UI_THEMES)) {
+          state.uiTheme = "imperial-gold";
+        }
+        if (!(state.boardTheme in BOARD_THEMES)) {
+          state.boardTheme = "walnut-maple";
+        }
+        if (!(state.pieceSkin in PIECE_SKINS)) {
+          state.pieceSkin = "tournament-staunton";
+        }
+        if (state.locale !== "en" && state.locale !== "vi") {
+          state.locale = "en";
+        }
+      },
     }
   )
 );

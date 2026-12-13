@@ -19,7 +19,12 @@ import {
   PieceSkinId,
   Square,
 } from "@/types/chess";
-import { BOARD_THEMES, PIECE_SKINS } from "@/lib/chess/themes";
+import {
+  getSafeBoardTheme,
+  getSafePieceSkin,
+  getSafeUiTheme,
+} from "@/lib/chess/themes";
+import { useAcademyStore } from "@/store/useAcademyStore";
 import {
   FILES,
   RANKS,
@@ -29,6 +34,7 @@ import {
 } from "@/lib/chess/sandboxRules";
 import {
   getCoordinateLabelTexture,
+  getPieceMaterialTexture,
   getWoodTexture,
 } from "@/lib/chess/textures";
 import { getStauntonGeometry } from "@/lib/chess/stauntonGeometry";
@@ -82,7 +88,7 @@ function getCameraTargetPosition(
       return [0, 14.4, 0.6 * sign];
     case "classic":
     default:
-      return [2.65 * sign, 9.5, 10.6 * sign];
+      return [2.75 * sign, 9.9, 11.1 * sign];
   }
 }
 
@@ -134,7 +140,7 @@ const StauntonPieceMesh: React.FC<{
   onPointerUpPiece,
 }) => {
   const groupRef = useRef<THREE.Group>(null);
-  const skin = PIECE_SKINS[skinId];
+  const skin = getSafePieceSkin(skinId);
   const geometry = useMemo(
     () => getStauntonGeometry(tracked.piece.type),
     [tracked.piece.type]
@@ -143,6 +149,15 @@ const StauntonPieceMesh: React.FC<{
   const isWhite = tracked.piece.color === "w";
   const pieceColor = isWhite ? skin.whiteColor : skin.blackColor;
   const roughness = isWhite ? skin.whiteRoughness : skin.blackRoughness;
+  const materialTex = useMemo(
+    () =>
+      getPieceMaterialTexture(
+        skin.materialKind,
+        pieceColor,
+        isWhite ? "w" : "b"
+      ),
+    [skin.materialKind, pieceColor, isWhite]
+  );
 
   useFrame((state) => {
     if (!groupRef.current) return;
@@ -160,6 +175,8 @@ const StauntonPieceMesh: React.FC<{
     groupRef.current.position.set(x, 0.055 + arc + selectLift, z);
   });
 
+  const isCrystal = skin.materialKind === "crystal";
+
   return (
     <group
       ref={groupRef}
@@ -175,10 +192,19 @@ const StauntonPieceMesh: React.FC<{
       }}
     >
       <mesh geometry={geometry} castShadow receiveShadow>
-        <meshStandardMaterial
-          color={pieceColor}
+        <meshPhysicalMaterial
+          color={materialTex ? "#FFFFFF" : pieceColor}
+          map={materialTex ?? undefined}
           roughness={roughness}
           metalness={skin.metalness}
+          clearcoat={skin.clearcoat}
+          clearcoatRoughness={isCrystal ? 0.05 : 0.15}
+          transmission={isCrystal ? (skin.transmission ?? 0.72) : 0}
+          ior={isCrystal ? 1.52 : 1.45}
+          thickness={isCrystal ? 0.9 : 0}
+          transparent={isCrystal}
+          opacity={isCrystal ? (isWhite ? 0.92 : 0.88) : 1}
+          envMapIntensity={skin.envMapIntensity ?? 1.2}
           emissive={
             isCheck
               ? "#9E2A2B"
@@ -221,7 +247,7 @@ const BoardScene: React.FC<Chessboard3DProps> = ({
   const [hoveredSquare, setHoveredSquare] = useState<Square | null>(null);
   const dragStartSquareRef = useRef<Square | null>(null);
 
-  const theme = BOARD_THEMES[boardThemeId];
+  const theme = getSafeBoardTheme(boardThemeId);
   const legalSet = useMemo(() => new Set(legalMoves), [legalMoves]);
   const highlightSet = useMemo(() => new Set(highlightSquares), [highlightSquares]);
   const targetSet = useMemo(() => new Set(targetSquares), [targetSquares]);
@@ -395,10 +421,14 @@ const BoardScene: React.FC<Chessboard3DProps> = ({
         ? "#B58B62"
         : "#C6A56B";
 
+  const uiThemeId = useAcademyStore((s) => s.uiTheme);
+  const activeUiTheme = getSafeUiTheme(uiThemeId);
+  const sceneBg = activeUiTheme.bgPrimary;
+
   return (
     <>
-      <color attach="background" args={["#151719"]} />
-      <fog attach="fog" args={["#151719", 18, 32]} />
+      <color attach="background" args={[sceneBg]} />
+      <fog attach="fog" args={[sceneBg, 19, 34]} />
 
       {/* Studio Three-Point Lighting */}
       <hemisphereLight args={["#F5EDE0", "#1E2226", 0.55]} />
@@ -417,21 +447,37 @@ const BoardScene: React.FC<Chessboard3DProps> = ({
         shadow-camera-bottom={-6}
         shadow-bias={-0.0004}
       />
+      <spotLight
+        position={[0, 12, 2]}
+        angle={0.55}
+        penumbra={0.75}
+        intensity={1.25}
+        color="#FFF3DA"
+      />
       <directionalLight
         position={[-7.5, 6.0, -6.5]}
-        intensity={0.55}
-        color="#A6BED1"
+        intensity={0.68}
+        color="#C2D4E6"
       />
+      <pointLight position={[0, 3.8, 0]} intensity={0.45} color="#FFDFA8" />
 
       {/* Procedural Studio Softbox Reflections */}
       <Environment resolution={256}>
         <Lightformer
           form="rect"
-          intensity={2.2}
+          intensity={2.6}
           position={[4, 8, 4]}
           scale={[8, 8, 1]}
           rotation={[Math.PI / 2.6, 0, 0]}
           color="#FFF5E4"
+        />
+        <Lightformer
+          form="ring"
+          intensity={1.4}
+          position={[0, 9, 0]}
+          scale={[6, 6, 1]}
+          rotation={[Math.PI / 2, 0, 0]}
+          color="#FFE8BE"
         />
         <Lightformer
           form="rect"
@@ -463,23 +509,63 @@ const BoardScene: React.FC<Chessboard3DProps> = ({
       />
 
       <group position={[0, -0.2, 0]}>
+        {/* Sculpted Grandmaster Studio Table Plinth beneath the Board */}
+        <mesh position={[0, -0.44, 0]} receiveShadow>
+          <cylinderGeometry args={[6.75, 6.95, 0.22, 64]} />
+          <meshStandardMaterial
+            color={activeUiTheme.isLight ? "#D7CEBC" : "#131518"}
+            roughness={0.72}
+            metalness={0.08}
+          />
+        </mesh>
+        <mesh position={[0, -0.328, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[6.64, 6.72, 64]} />
+          <meshStandardMaterial
+            color={theme.frameAccent}
+            roughness={0.28}
+            metalness={0.78}
+          />
+        </mesh>
+
         {/* Outer Solid Hardwood Cabinet Frame */}
         <mesh position={[0, -0.15, 0]} receiveShadow castShadow>
           <boxGeometry args={[9.15, 0.36, 9.15]} />
           <meshStandardMaterial
             map={frameTexture}
-            roughness={0.42}
-            metalness={0.05}
+            roughness={0.36}
+            metalness={0.06}
           />
         </mesh>
 
+        {/* Gilded Brass Corner Clasps on Cabinet */}
+        {[
+          [-4.46, -4.46],
+          [4.46, -4.46],
+          [-4.46, 4.46],
+          [4.46, 4.46],
+        ].map(([cx, cz], idx) => (
+          <mesh
+            key={`clasp-${idx}`}
+            position={[cx, 0.032, cz]}
+            receiveShadow
+            castShadow
+          >
+            <boxGeometry args={[0.32, 0.024, 0.32]} />
+            <meshStandardMaterial
+              color={theme.frameAccent}
+              roughness={0.24}
+              metalness={0.82}
+            />
+          </mesh>
+        ))}
+
         {/* Subtle Brass Inlay Trim around the 8x8 playing field */}
         <mesh position={[0, 0.031, 0]} receiveShadow>
-          <boxGeometry args={[8.12, 0.012, 8.12]} />
+          <boxGeometry args={[8.14, 0.014, 8.14]} />
           <meshStandardMaterial
             color={theme.frameAccent}
-            roughness={0.32}
-            metalness={0.68}
+            roughness={0.26}
+            metalness={0.78}
           />
         </mesh>
 
@@ -675,11 +761,11 @@ const BoardScene: React.FC<Chessboard3DProps> = ({
 
 export const Chessboard3D: React.FC<Chessboard3DProps> = (props) => {
   return (
-    <div className="relative h-full w-full select-none overflow-hidden rounded-[6px] bg-[#151719]">
+    <div className="relative h-full w-full select-none overflow-hidden rounded-[6px] bg-background">
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [2.65, 9.5, 10.6], fov: 40, near: 0.1, far: 60 }}
+        camera={{ position: [2.75, 9.9, 11.1], fov: 40, near: 0.1, far: 60 }}
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
       >
         <BoardScene {...props} />

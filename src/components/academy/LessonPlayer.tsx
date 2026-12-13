@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -318,26 +318,26 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
         <div className="flex items-center gap-3">
           <Link
             href="/learn"
-            className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#F2EBDD]/15 bg-[#202426] px-2.5 py-1 text-xs font-medium text-[#F2EBDD] hover:bg-[#282C2F]"
+            className="inline-flex items-center gap-1.5 rounded-[5px] border border-foreground/15 bg-surface px-2.5 py-1 text-xs font-medium text-foreground hover:bg-elevated"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t.academy.allLessons}
           </Link>
           <div className="flex items-baseline gap-2.5">
-            <h1 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+            <h1 className="font-serif text-2xl font-semibold text-foreground">
               {lesson.title}
             </h1>
-            <span className="hidden text-[11px] uppercase tracking-[0.14em] text-[#C6A56B] md:inline">
+            <span className="hidden text-[11px] uppercase tracking-[0.14em] text-gold md:inline">
               {lesson.levelTitle}
             </span>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-[#A7A298]">
+          <span className="font-mono text-xs text-muted">
             {t.academy.exerciseLabel} {stepIndex + 1} / {lesson.exercises.length}
           </span>
-          <span className="rounded-[4px] border border-[#C6A56B]/30 bg-[#202426] px-2.5 py-1 font-mono text-xs text-[#C6A56B]">
+          <span className="rounded-[4px] border border-gold/30 bg-surface px-2.5 py-1 font-mono text-xs text-gold">
             +{lesson.xpReward} XP
           </span>
         </div>
@@ -376,9 +376,9 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
         {/* Right: Structured Academy Tutor & Exercise Panel */}
         <div className="flex min-h-0 flex-col gap-3 lg:col-span-5 xl:col-span-4 lg:overflow-y-auto">
           <div className="academy-panel p-4">
-            <div className="mb-2 flex items-center justify-between text-xs text-[#A7A298]">
+            <div className="mb-2 flex items-center justify-between text-xs text-muted">
               <span>{t.academy.lessonProgress}</span>
-              <span className="font-mono text-[#8EAA83]">
+              <span className="font-mono text-sage">
                 {doneCountInLesson}/{lesson.exercises.length} {t.academy.mastered}
               </span>
             </div>
@@ -395,10 +395,10 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
                     onClick={() => setStepIndex(i)}
                     className={`h-2 rounded-full transition ${
                       isCurrent
-                        ? "bg-[#C6A56B]"
+                        ? "bg-gold"
                         : isDone
-                          ? "bg-[#8EAA83]"
-                          : "bg-[#282C2F] hover:bg-[#3A4044]"
+                          ? "bg-sage"
+                          : "bg-elevated hover:bg-elevated/80"
                     }`}
                     title={`${t.academy.exerciseLabel} ${i + 1}: ${ex.title}`}
                   />
@@ -410,17 +410,17 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
           <div className="academy-panel flex flex-1 flex-col justify-between p-5">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="rounded-[4px] bg-[#282C2F] px-2.5 py-1 font-mono text-xs text-[#C6A56B]">
+                <span className="rounded-[4px] bg-elevated px-2.5 py-1 font-mono text-xs text-gold">
                   {t.academy.stepPrefix} {stepIndex + 1}: {exercise.title}
                 </span>
                 {exercise.kind === "capture-targets" && (
-                  <span className="font-mono text-xs text-[#A7A298]">
+                  <span className="font-mono text-xs text-muted">
                     {remainingBlackTargets.length} {t.academy.targetsLeft}
                   </span>
                 )}
               </div>
 
-              <p className="text-base leading-relaxed text-[#F2EBDD]">
+              <p className="text-base leading-relaxed text-foreground">
                 {exercise.prompt}
               </p>
 
@@ -430,7 +430,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
                     type="button"
                     onClick={runDemo}
                     disabled={isDemoPlaying}
-                    className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#C6A56B]/40 bg-[#282C2F] px-3 py-2 text-xs font-semibold text-[#C6A56B] transition hover:bg-[#32373B] disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-[5px] border border-gold/40 bg-elevated px-3 py-2 text-xs font-semibold text-gold transition hover:bg-elevated/90 disabled:opacity-50"
                   >
                     <Play className="h-3.5 w-3.5" />
                     {isDemoPlaying ? t.academy.demonstrating : t.academy.watchDemo}
@@ -440,16 +440,16 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
                 <button
                   type="button"
                   onClick={() => setShowHint(!showHint)}
-                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#F2EBDD]/15 bg-[#202426] px-3 py-2 text-xs font-medium text-[#F2EBDD] hover:bg-[#282C2F]"
+                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-foreground/15 bg-surface px-3 py-2 text-xs font-medium text-foreground hover:bg-elevated"
                 >
-                  <HelpCircle className="h-3.5 w-3.5 text-[#C6A56B]" />
+                  <HelpCircle className="h-3.5 w-3.5 text-gold" />
                   {showHint ? t.academy.hideHint : t.academy.needHint}
                 </button>
 
                 <button
                   type="button"
                   onClick={resetExercise}
-                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#F2EBDD]/10 bg-[#202426] px-3 py-2 text-xs font-medium text-[#A7A298] hover:text-[#F2EBDD]"
+                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-foreground/10 bg-surface px-3 py-2 text-xs font-medium text-muted hover:text-foreground"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   {t.academy.reset}
@@ -457,8 +457,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
               </div>
 
               {showHint && (
-                <div className="rounded-[5px] border border-[#C6A56B]/30 bg-[#1B1E21] p-3.5 text-sm text-[#F2EBDD]">
-                  <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C6A56B]">
+                <div className="rounded-[5px] border border-gold/30 bg-inset p-3.5 text-sm text-foreground">
+                  <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold">
                     <Sparkles className="h-3.5 w-3.5" />
                     {t.academy.tutorHint}
                   </div>
@@ -470,37 +470,37 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
                 <div
                   className={`rounded-[5px] border p-4 text-sm ${
                     status === "correct"
-                      ? "border-[#8EAA83]/50 bg-[#8EAA83]/15 text-[#F2EBDD]"
+                      ? "border-sage/50 bg-sage/15 text-foreground"
                       : status === "wrong"
-                        ? "border-[#C26B63]/50 bg-[#C26B63]/15 text-[#F2EBDD]"
-                        : "border-[#F2EBDD]/15 bg-[#1B1E21] text-[#F2EBDD]"
+                        ? "border-crimson/50 bg-crimson/15 text-foreground"
+                        : "border-foreground/15 bg-inset text-foreground"
                   }`}
                 >
                   <div className="mb-1 flex items-center gap-2 font-semibold">
                     {status === "correct" && (
                       <>
-                        <CheckCircle2 className="h-4 w-4 text-[#8EAA83]" />
-                        <span className="text-[#8EAA83]">{t.academy.correct}</span>
+                        <CheckCircle2 className="h-4 w-4 text-sage" />
+                        <span className="text-sage">{t.academy.correct}</span>
                       </>
                     )}
                     {status === "wrong" && (
                       <>
-                        <XCircle className="h-4 w-4 text-[#C26B63]" />
-                        <span className="text-[#C26B63]">{t.academy.wrong}</span>
+                        <XCircle className="h-4 w-4 text-crimson" />
+                        <span className="text-crimson">{t.academy.wrong}</span>
                       </>
                     )}
                   </div>
-                  <p className="leading-relaxed text-[#F2EBDD]/95">{feedback}</p>
+                  <p className="leading-relaxed text-foreground/95">{feedback}</p>
                 </div>
               )}
             </div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[#F2EBDD]/10 pt-4">
+            <div className="mt-6 flex items-center justify-between border-t border-foreground/10 pt-4">
               <button
                 type="button"
                 disabled={stepIndex === 0}
                 onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
-                className="rounded-[5px] border border-[#F2EBDD]/15 bg-[#202426] px-3.5 py-2 text-xs font-medium text-[#F2EBDD] disabled:opacity-40"
+                className="rounded-[5px] border border-foreground/15 bg-surface px-3.5 py-2 text-xs font-medium text-foreground disabled:opacity-40"
               >
                 {t.academy.prev}
               </button>
@@ -511,8 +511,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
                   onClick={() => setStepIndex((i) => i + 1)}
                   className={`inline-flex items-center gap-1.5 rounded-[5px] px-4 py-2 text-xs font-semibold transition ${
                     status === "correct"
-                      ? "bg-[#8EAA83] text-[#151719] hover:bg-[#9db993]"
-                      : "border border-[#F2EBDD]/15 bg-[#282C2F] text-[#F2EBDD] hover:bg-[#33383C]"
+                      ? "bg-sage text-gold-contrast hover:opacity-90"
+                      : "border border-foreground/15 bg-elevated text-foreground hover:bg-elevated/90"
                   }`}
                 >
                   {status === "correct" ? t.academy.nextExercise : t.academy.skipStep}
@@ -524,8 +524,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
                   onClick={() => setLessonCompletedModal(true)}
                   className={`inline-flex items-center gap-1.5 rounded-[5px] px-4 py-2 text-xs font-semibold transition ${
                     status === "correct"
-                      ? "bg-[#C6A56B] text-[#151719]"
-                      : "border border-[#C6A56B]/40 bg-[#282C2F] text-[#C6A56B]"
+                      ? "bg-gold text-gold-contrast"
+                      : "border border-gold/40 bg-elevated text-gold"
                   }`}
                 >
                   <Award className="h-3.5 w-3.5" />
@@ -535,8 +535,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
             </div>
           </div>
 
-          <div className="academy-panel p-4 text-xs leading-relaxed text-[#A7A298]">
-            <strong className="text-[#F2EBDD]">{t.academy.keyConcept}</strong>{" "}
+          <div className="academy-panel p-4 text-xs leading-relaxed text-muted">
+            <strong className="text-foreground">{t.academy.keyConcept}</strong>{" "}
             {lesson.summary}
           </div>
         </div>
@@ -545,23 +545,23 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
       {lessonCompletedModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
           <div className="academy-panel-elevated w-full max-w-md p-6">
-            <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#C6A56B]/20 text-[#C6A56B]">
+            <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/20 text-gold">
               <Award className="h-6 w-6" />
             </div>
-            <h2 className="font-serif text-3xl font-semibold text-[#F2EBDD]">
+            <h2 className="font-serif text-3xl font-semibold text-foreground">
               {t.academy.lessonComplete}
             </h2>
-            <p className="mt-2 text-sm text-[#A7A298]">
+            <p className="mt-2 text-sm text-muted">
               {t.academy.earnedXp}{" "}
-              <strong className="text-[#F2EBDD]">{lesson.title}</strong>{" "}
+              <strong className="text-foreground">{lesson.title}</strong>{" "}
               {t.academy.andEarned}{" "}
-              <span className="font-mono text-[#C6A56B]">+{lesson.xpReward} XP</span>.
+              <span className="font-mono text-gold">+{lesson.xpReward} XP</span>.
             </p>
             <div className="mt-6 flex flex-col gap-2.5">
               {nextLesson && (
                 <Link
                   href={`/learn/${nextLesson.id}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-[5px] bg-[#C6A56B] px-4 py-2.5 text-sm font-semibold text-[#151719]"
+                  className="inline-flex items-center justify-center gap-2 rounded-[5px] bg-gold px-4 py-2.5 text-sm font-semibold text-gold-contrast"
                 >
                   {t.academy.nextLabel} {nextLesson.title}
                   <ArrowRight className="h-4 w-4" />
@@ -569,14 +569,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
               )}
               <Link
                 href="/play"
-                className="inline-flex items-center justify-center gap-2 rounded-[5px] border border-[#F2EBDD]/15 bg-[#202426] px-4 py-2.5 text-sm font-medium text-[#F2EBDD]"
+                className="inline-flex items-center justify-center gap-2 rounded-[5px] border border-foreground/15 bg-surface px-4 py-2.5 text-sm font-medium text-foreground"
               >
                 {t.academy.testSkillsAi}
               </Link>
               <button
                 type="button"
                 onClick={() => setLessonCompletedModal(false)}
-                className="py-2 text-xs text-[#A7A298] hover:text-[#F2EBDD]"
+                className="py-2 text-xs text-muted hover:text-foreground"
               >
                 {t.academy.keepPracticing}
               </button>

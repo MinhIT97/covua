@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { Box, Eye, Grid2X2, RotateCcw } from "lucide-react";
@@ -6,8 +6,10 @@ import {
   BoardMap,
   CameraPreset,
   PieceColor,
+  PieceSkinId,
   Square,
 } from "@/types/chess";
+import { PIECE_SKINS } from "@/lib/chess/themes";
 import { useAcademyStore } from "@/store/useAcademyStore";
 import { getT } from "@/lib/i18n/translations";
 import { Chessboard3D } from "@/components/chess/Chessboard3D";
@@ -56,6 +58,7 @@ export const ChessStage: React.FC<ChessStageProps> = ({
     setShowCoordinates,
     boardTheme,
     pieceSkin,
+    setPieceSkin,
   } = useAcademyStore();
   const t = getT(locale);
 
@@ -68,15 +71,15 @@ export const ChessStage: React.FC<ChessStageProps> = ({
       className={`academy-panel flex flex-col overflow-hidden ${containerClassName}`}
     >
       {/* Subtle Architectural Stage Bar */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 border-b border-[#F2EBDD]/10 bg-[#1B1E21] px-2.5 py-1.5 sm:px-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 border-b border-foreground/10 bg-inset px-2.5 py-1.5 sm:px-3">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setBoardMode("3d")}
             className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] px-2 py-1 text-xs font-medium transition ${
               boardMode === "3d"
-                ? "bg-[#C6A56B] text-[#151719]"
-                : "bg-[#282C2F] text-[#A7A298] hover:text-[#F2EBDD]"
+                ? "bg-gold text-gold-contrast"
+                : "bg-elevated text-muted hover:text-foreground"
             }`}
           >
             <Box className="h-3.5 w-3.5 shrink-0" />
@@ -87,8 +90,8 @@ export const ChessStage: React.FC<ChessStageProps> = ({
             onClick={() => setBoardMode("2d")}
             className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] px-2 py-1 text-xs font-medium transition ${
               boardMode === "2d"
-                ? "bg-[#C6A56B] text-[#151719]"
-                : "bg-[#282C2F] text-[#A7A298] hover:text-[#F2EBDD]"
+                ? "bg-gold text-gold-contrast"
+                : "bg-elevated text-muted hover:text-foreground"
             }`}
           >
             <Grid2X2 className="h-3.5 w-3.5 shrink-0" />
@@ -100,18 +103,35 @@ export const ChessStage: React.FC<ChessStageProps> = ({
             onClick={() => setShowCoordinates(!showCoordinates)}
             className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[4px] px-2 py-1 font-mono text-xs transition ${
               showCoordinates
-                ? "bg-[#282C2F] text-[#F2EBDD] border border-[#F2EBDD]/15"
-                : "bg-[#202426] text-[#A7A298] border border-transparent"
+                ? "bg-elevated text-foreground border border-foreground/15"
+                : "bg-surface text-muted border border-transparent"
             }`}
             title="a-h, 1-8"
           >
             a1–h8
           </button>
+
+          <select
+            value={pieceSkin}
+            onChange={(e) => setPieceSkin(e.target.value as PieceSkinId)}
+            aria-label={locale === "vi" ? "Chất liệu quân cờ" : "Piece Material"}
+            title={locale === "vi" ? "Đổi chất liệu quân cờ" : "Change Piece Material"}
+            className="max-w-[140px] rounded-[4px] border border-foreground/15 bg-surface px-2 py-1 text-[11px] font-medium text-foreground focus:border-gold focus:outline-none sm:max-w-[175px] sm:text-xs"
+          >
+            {(Object.keys(PIECE_SKINS) as PieceSkinId[]).map((id) => {
+              const s = PIECE_SKINS[id];
+              return (
+                <option key={id} value={id}>
+                  {locale === "vi" ? s.nameVi : s.name}
+                </option>
+              );
+            })}
+          </select>
         </div>
 
         {boardMode === "3d" && (
           <div className="flex flex-wrap items-center gap-1">
-            <Eye className="mr-0.5 hidden h-3.5 w-3.5 text-[#A7A298] sm:block" />
+            <Eye className="mr-0.5 hidden h-3.5 w-3.5 text-muted sm:block" />
             {(
               [
                 { id: "classic", label: t.stage.viewClassic },
@@ -126,8 +146,8 @@ export const ChessStage: React.FC<ChessStageProps> = ({
                 onClick={() => setCameraPreset(p.id)}
                 className={`whitespace-nowrap rounded-[4px] px-2 py-1 text-[11px] transition sm:text-xs ${
                   cameraPreset === p.id
-                    ? "bg-[#282C2F] text-[#C6A56B] border border-[#C6A56B]/40"
-                    : "text-[#A7A298] hover:bg-[#282C2F] hover:text-[#F2EBDD]"
+                    ? "bg-elevated text-gold border border-gold/40"
+                    : "text-muted hover:bg-elevated hover:text-foreground"
                 }`}
               >
                 {p.label}
@@ -139,7 +159,7 @@ export const ChessStage: React.FC<ChessStageProps> = ({
                 setCameraPreset(orientation === "b" ? "black" : "classic")
               }
               title={t.stage.resetCamera}
-              className="rounded-[4px] p-1 text-[#A7A298] hover:bg-[#282C2F] hover:text-[#F2EBDD]"
+              className="rounded-[4px] p-1 text-muted hover:bg-elevated hover:text-foreground"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -189,7 +209,7 @@ export const ChessStage: React.FC<ChessStageProps> = ({
       </div>
 
       {caption && (
-        <div className="shrink-0 border-t border-[#F2EBDD]/10 bg-[#1B1E21] px-3 py-1.5 text-center text-xs text-[#A7A298]">
+        <div className="shrink-0 border-t border-foreground/10 bg-inset px-3 py-1.5 text-center text-xs text-muted">
           {caption}
         </div>
       )}

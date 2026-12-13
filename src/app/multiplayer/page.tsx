@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -76,21 +76,21 @@ export default function MultiplayerPage() {
         : "Black";
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#151719] text-[#F2EBDD] lg:h-dvh lg:overflow-hidden">
+    <div className="flex min-h-screen flex-col bg-background text-foreground lg:h-dvh lg:overflow-hidden">
       <Navbar />
       <main className="mx-auto flex w-full max-w-[1600px] flex-col px-4 py-2.5 sm:px-6 lg:min-h-0 lg:flex-1 lg:overflow-hidden">
         <div className="mb-2.5 flex shrink-0 flex-wrap items-center justify-between gap-2">
           <div className="flex items-baseline gap-3">
-            <h1 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+            <h1 className="font-serif text-2xl font-semibold text-foreground">
               {t.multiplayer.title}
             </h1>
-            <span className="hidden text-[11px] uppercase tracking-[0.14em] text-[#8EAA83] sm:inline">
+            <span className="hidden text-[11px] uppercase tracking-[0.14em] text-sage sm:inline">
               {t.multiplayer.eyebrow}
             </span>
           </div>
           <Link
             href="/play"
-            className="inline-flex items-center gap-2 rounded-[5px] bg-[#C6A56B] px-3.5 py-1.5 text-xs font-semibold text-[#151719]"
+            className="inline-flex items-center gap-2 rounded-[5px] bg-gold px-3.5 py-1.5 text-xs font-semibold text-gold-contrast"
           >
             {t.multiplayer.playAiNow}
           </Link>
@@ -113,13 +113,13 @@ export default function MultiplayerPage() {
 
           <div className="min-h-0 space-y-3 lg:col-span-5 xl:col-span-4 lg:overflow-y-auto">
             <div className="academy-panel p-5">
-              <div className="flex items-center gap-2 text-[#C6A56B]">
+              <div className="flex items-center gap-2 text-gold">
                 <Users className="h-4 w-4" />
-                <h2 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+                <h2 className="font-serif text-2xl font-semibold text-foreground">
                   {t.multiplayer.privateTitle}
                 </h2>
               </div>
-              <p className="mt-2 text-sm text-[#A7A298]">
+              <p className="mt-2 text-sm text-muted">
                 {t.multiplayer.privateDesc}
               </p>
 
@@ -127,7 +127,7 @@ export default function MultiplayerPage() {
                 <input
                   readOnly
                   value={roomCode}
-                  className="w-full rounded-[5px] border border-[#F2EBDD]/15 bg-[#151719] px-3 py-2 font-mono text-sm text-[#F2EBDD]"
+                  className="w-full rounded-[5px] border border-foreground/15 bg-background px-3 py-2 font-mono text-sm text-foreground"
                 />
                 <button
                   type="button"
@@ -136,14 +136,14 @@ export default function MultiplayerPage() {
                       `ACADEMY-${Math.floor(1000 + Math.random() * 9000)}`
                     )
                   }
-                  className="shrink-0 rounded-[5px] border border-[#F2EBDD]/15 bg-[#282C2F] px-3 py-2 text-xs font-medium text-[#F2EBDD]"
+                  className="shrink-0 rounded-[5px] border border-foreground/15 bg-elevated px-3 py-2 text-xs font-medium text-foreground"
                 >
                   {t.multiplayer.newCode}
                 </button>
                 <button
                   type="button"
                   onClick={copyInvite}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-[5px] bg-[#C6A56B] px-3 py-2 text-xs font-semibold text-[#151719]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-[5px] bg-gold px-3 py-2 text-xs font-semibold text-gold-contrast"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   {copied ? t.multiplayer.copied : t.multiplayer.invite}
@@ -152,9 +152,9 @@ export default function MultiplayerPage() {
             </div>
 
             <div className="academy-panel p-5">
-              <div className="flex items-center gap-2 text-[#8EAA83]">
+              <div className="flex items-center gap-2 text-sage">
                 <Globe className="h-4 w-4" />
-                <h2 className="font-serif text-xl font-semibold text-[#F2EBDD]">
+                <h2 className="font-serif text-xl font-semibold text-foreground">
                   {t.multiplayer.queuesTitle}
                 </h2>
               </div>
@@ -166,21 +166,21 @@ export default function MultiplayerPage() {
                 ].map((q) => (
                   <div
                     key={q.name}
-                    className="rounded-[5px] border border-[#F2EBDD]/10 bg-[#1B1E21] p-3 text-center"
+                    className="rounded-[5px] border border-foreground/10 bg-inset p-3 text-center"
                   >
-                    <div className="text-sm font-semibold text-[#F2EBDD]">
+                    <div className="text-sm font-semibold text-foreground">
                       {q.name}
                     </div>
-                    <div className="font-mono text-xs text-[#C6A56B]">
+                    <div className="font-mono text-xs text-gold">
                       {q.time}
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="mt-4 flex items-start gap-2.5 rounded-[5px] border border-[#C6A56B]/25 bg-[#1B1E21] p-3 text-xs text-[#A7A298]">
-                <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A56B]" />
+              <div className="mt-4 flex items-start gap-2.5 rounded-[5px] border border-gold/25 bg-inset p-3 text-xs text-muted">
+                <Shield className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                 <span>
-                  <strong className="text-[#F2EBDD]">
+                  <strong className="text-foreground">
                     {t.multiplayer.phase3Title}
                   </strong>{" "}
                   {t.multiplayer.phase3Desc}
@@ -194,7 +194,7 @@ export default function MultiplayerPage() {
                   setSelected(null);
                   setLastMove(null);
                 }}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-[5px] border border-[#F2EBDD]/15 bg-[#282C2F] py-2.5 text-xs font-medium text-[#F2EBDD] hover:bg-[#32373B]"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-[5px] border border-foreground/15 bg-elevated py-2.5 text-xs font-medium text-foreground hover:bg-elevated/90"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {t.multiplayer.resetOtb}
