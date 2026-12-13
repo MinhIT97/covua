@@ -345,7 +345,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
 
       {/* Main Split Workspace */}
       <div className="grid flex-1 min-h-0 grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="flex min-h-0 flex-col lg:col-span-8">
+        <div className="flex min-h-0 flex-col lg:col-span-7 xl:col-span-8">
           <ChessStage
             board={board}
             selectedSquare={selected}
@@ -361,7 +361,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
               }
             }}
             containerClassName="lg:flex-1 lg:min-h-0"
-            heightClass="h-[400px] sm:h-[480px] lg:h-auto lg:flex-1"
+            heightClass="h-[340px] sm:h-[440px] lg:h-auto lg:flex-1"
             caption={
               demoCaption ??
               (exercise.kind === "click-square"
@@ -374,7 +374,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lessonId }) => {
         </div>
 
         {/* Right: Structured Academy Tutor & Exercise Panel */}
-        <div className="flex min-h-0 flex-col gap-3 lg:col-span-4 lg:overflow-y-auto">
+        <div className="flex min-h-0 flex-col gap-3 lg:col-span-5 xl:col-span-4 lg:overflow-y-auto">
           <div className="academy-panel p-4">
             <div className="mb-2 flex items-center justify-between text-xs text-[#A7A298]">
               <span>{t.academy.lessonProgress}</span>

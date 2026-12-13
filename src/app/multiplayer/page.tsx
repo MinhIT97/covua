@@ -97,7 +97,7 @@ export default function MultiplayerPage() {
         </div>
 
         <div className="grid flex-1 min-h-0 grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="flex min-h-0 flex-col lg:col-span-8">
+          <div className="flex min-h-0 flex-col lg:col-span-7 xl:col-span-8">
             <ChessStage
               board={boardMap}
               selectedSquare={selected}
@@ -106,12 +106,12 @@ export default function MultiplayerPage() {
               onSquareClick={handleSquareClick}
               onPieceDrop={handleMove}
               containerClassName="lg:flex-1 lg:min-h-0"
-              heightClass="h-[400px] sm:h-[480px] lg:h-auto lg:flex-1"
+              heightClass="h-[340px] sm:h-[440px] lg:h-auto lg:flex-1"
               caption={`${t.multiplayer.otbCaption} · ${turnLabel} ${t.multiplayer.toMove}`}
             />
           </div>
 
-          <div className="min-h-0 space-y-3 lg:col-span-4 lg:overflow-y-auto">
+          <div className="min-h-0 space-y-3 lg:col-span-5 xl:col-span-4 lg:overflow-y-auto">
             <div className="academy-panel p-5">
               <div className="flex items-center gap-2 text-[#C6A56B]">
                 <Users className="h-4 w-4" />

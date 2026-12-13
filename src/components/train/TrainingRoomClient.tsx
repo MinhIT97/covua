@@ -203,7 +203,7 @@ export const TrainingRoomClient: React.FC = () => {
       </div>
 
       <div className="grid flex-1 min-h-0 grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="flex min-h-0 flex-col lg:col-span-8">
+        <div className="flex min-h-0 flex-col lg:col-span-7 xl:col-span-8">
           <ChessStage
             board={boardMap}
             selectedSquare={selected}
@@ -213,14 +213,14 @@ export const TrainingRoomClient: React.FC = () => {
             onSquareClick={handleSquareClick}
             onPieceDrop={tryMove}
             containerClassName="lg:flex-1 lg:min-h-0"
-            heightClass="h-[400px] sm:h-[480px] lg:h-auto lg:flex-1"
+            heightClass="h-[340px] sm:h-[440px] lg:h-auto lg:flex-1"
             caption={
               status === "solved" ? t.train.captionSolved : t.train.captionPlay
             }
           />
         </div>
 
-        <div className="flex min-h-0 flex-col gap-3 lg:col-span-4 lg:overflow-y-auto">
+        <div className="flex min-h-0 flex-col gap-3 lg:col-span-5 xl:col-span-4 lg:overflow-y-auto">
           <div className="academy-panel flex flex-1 flex-col justify-between p-5">
             <div className="space-y-4">
               <div className="flex items-center justify-between">

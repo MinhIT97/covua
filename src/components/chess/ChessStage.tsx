@@ -68,37 +68,37 @@ export const ChessStage: React.FC<ChessStageProps> = ({
       className={`academy-panel flex flex-col overflow-hidden ${containerClassName}`}
     >
       {/* Subtle Architectural Stage Bar */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#F2EBDD]/10 bg-[#1B1E21] px-3 py-1.5">
-        <div className="flex items-center gap-2">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 border-b border-[#F2EBDD]/10 bg-[#1B1E21] px-2.5 py-1.5 sm:px-3">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setBoardMode("3d")}
-            className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-xs font-medium transition ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] px-2 py-1 text-xs font-medium transition ${
               boardMode === "3d"
                 ? "bg-[#C6A56B] text-[#151719]"
                 : "bg-[#282C2F] text-[#A7A298] hover:text-[#F2EBDD]"
             }`}
           >
-            <Box className="h-3.5 w-3.5" />
+            <Box className="h-3.5 w-3.5 shrink-0" />
             {t.stage.board3d}
           </button>
           <button
             type="button"
             onClick={() => setBoardMode("2d")}
-            className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-xs font-medium transition ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] px-2 py-1 text-xs font-medium transition ${
               boardMode === "2d"
                 ? "bg-[#C6A56B] text-[#151719]"
                 : "bg-[#282C2F] text-[#A7A298] hover:text-[#F2EBDD]"
             }`}
           >
-            <Grid2X2 className="h-3.5 w-3.5" />
+            <Grid2X2 className="h-3.5 w-3.5 shrink-0" />
             {t.stage.board2d}
           </button>
 
           <button
             type="button"
             onClick={() => setShowCoordinates(!showCoordinates)}
-            className={`inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 font-mono text-xs transition ${
+            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[4px] px-2 py-1 font-mono text-xs transition ${
               showCoordinates
                 ? "bg-[#282C2F] text-[#F2EBDD] border border-[#F2EBDD]/15"
                 : "bg-[#202426] text-[#A7A298] border border-transparent"
@@ -110,8 +110,8 @@ export const ChessStage: React.FC<ChessStageProps> = ({
         </div>
 
         {boardMode === "3d" && (
-          <div className="flex items-center gap-1.5">
-            <Eye className="mr-0.5 h-3.5 w-3.5 text-[#A7A298]" />
+          <div className="flex flex-wrap items-center gap-1">
+            <Eye className="mr-0.5 hidden h-3.5 w-3.5 text-[#A7A298] sm:block" />
             {(
               [
                 { id: "classic", label: t.stage.viewClassic },
@@ -124,7 +124,7 @@ export const ChessStage: React.FC<ChessStageProps> = ({
                 key={p.id}
                 type="button"
                 onClick={() => setCameraPreset(p.id)}
-                className={`rounded-[4px] px-2 py-1 text-xs transition ${
+                className={`whitespace-nowrap rounded-[4px] px-2 py-1 text-[11px] transition sm:text-xs ${
                   cameraPreset === p.id
                     ? "bg-[#282C2F] text-[#C6A56B] border border-[#C6A56B]/40"
                     : "text-[#A7A298] hover:bg-[#282C2F] hover:text-[#F2EBDD]"

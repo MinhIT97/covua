@@ -563,22 +563,22 @@ export const PlayAIClient: React.FC = () => {
     <div className="mx-auto flex w-full max-w-[1600px] flex-col px-4 py-2.5 sm:px-6 lg:min-h-0 lg:flex-1 lg:overflow-hidden">
       {/* Header & Settings Bar */}
       <div className="mb-2.5 flex shrink-0 flex-wrap items-center justify-between gap-2">
-        <div className="flex items-baseline gap-3">
-          <h1 className="font-serif text-2xl font-semibold text-[#F2EBDD]">
+        <div className="flex items-baseline gap-2.5">
+          <h1 className="whitespace-nowrap font-serif text-xl font-semibold text-[#F2EBDD] sm:text-2xl">
             {t.play.title}
           </h1>
-          <span className="hidden text-[11px] uppercase tracking-[0.14em] text-[#C6A56B] sm:inline">
+          <span className="hidden whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-[#C6A56B] xl:inline">
             {t.play.eyebrow}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {(Object.keys(DIFFICULTY_ELOS) as AIDifficulty[]).map((d) => (
             <button
               key={d}
               type="button"
               onClick={() => setDifficulty(d)}
-              className={`rounded-[5px] px-3 py-1.5 text-xs font-medium transition ${
+              className={`whitespace-nowrap rounded-[5px] px-2.5 py-1 text-xs font-medium transition ${
                 difficulty === d
                   ? "bg-[#C6A56B] text-[#151719]"
                   : "border border-[#F2EBDD]/10 bg-[#202426] text-[#A7A298] hover:text-[#F2EBDD]"
@@ -618,8 +618,8 @@ export const PlayAIClient: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid flex-1 min-h-0 grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="flex min-h-0 flex-col gap-2 lg:col-span-8">
+      <div className="grid flex-1 min-h-0 grid-cols-1 gap-3 lg:grid-cols-12">
+        <div className="flex min-h-0 flex-col gap-2 lg:col-span-7 xl:col-span-8">
           {/* Opponent Info & Clock */}
           <div className="academy-panel flex shrink-0 items-center justify-between px-3.5 py-1.5">
             <div className="flex items-center gap-3">
@@ -667,7 +667,7 @@ export const PlayAIClient: React.FC = () => {
             onPieceDrop={tryInitiateMove}
             orientation={orientation}
             containerClassName="lg:flex-1 lg:min-h-0"
-            heightClass="h-[400px] sm:h-[480px] lg:h-auto lg:flex-1"
+            heightClass="h-[340px] sm:h-[440px] lg:h-auto lg:flex-1"
             caption={
               gameResultInfo
                 ? gameResultInfo.label
@@ -722,7 +722,7 @@ export const PlayAIClient: React.FC = () => {
         </div>
 
         {/* Right: Controls, Move List & Grounded AI Chess Tutor */}
-        <div className="flex min-h-0 flex-col gap-2.5 lg:col-span-4">
+        <div className="flex min-h-0 flex-col gap-2.5 lg:col-span-5 xl:col-span-4">
           <div className="academy-panel grid shrink-0 grid-cols-4 gap-2 p-2">
             <button
               type="button"

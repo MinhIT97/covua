@@ -75,14 +75,14 @@ function getCameraTargetPosition(
   const sign = orientation === "w" ? 1 : -1;
   switch (preset) {
     case "white":
-      return [0, 9.2, 9.8];
+      return [0, 9.8, 10.6];
     case "black":
-      return [0, 9.2, -9.8];
+      return [0, 9.8, -10.6];
     case "top":
-      return [0, 13.6, 0.55 * sign];
+      return [0, 14.4, 0.6 * sign];
     case "classic":
     default:
-      return [2.5 * sign, 8.7, 9.8 * sign];
+      return [2.65 * sign, 9.5, 10.6 * sign];
   }
 }
 
@@ -679,7 +679,7 @@ export const Chessboard3D: React.FC<Chessboard3DProps> = (props) => {
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [2.5, 8.7, 9.8], fov: 39, near: 0.1, far: 60 }}
+        camera={{ position: [2.65, 9.5, 10.6], fov: 40, near: 0.1, far: 60 }}
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
       >
         <BoardScene {...props} />
