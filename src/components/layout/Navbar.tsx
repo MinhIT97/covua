@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { computeLevelFromXp, useAcademyStore } from "@/store/useAcademyStore";
 import { getT } from "@/lib/i18n/translations";
+import { BrandLogoMark } from "@/components/layout/BrandLogo";
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
@@ -37,9 +38,7 @@ export const Navbar: React.FC = () => {
     <header className="sticky top-0 z-40 shrink-0 border-b border-[#F2EBDD]/10 bg-[#151719]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-2 sm:px-6">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-[5px] border border-[#C6A56B]/50 bg-[#202426] text-[#C6A56B] transition group-hover:border-[#C6A56B]">
-            <span className="font-serif text-xl leading-none">♔</span>
-          </div>
+          <BrandLogoMark className="h-9 w-9 shrink-0 transition group-hover:scale-105" />
           <div>
             <div className="font-serif text-lg font-semibold tracking-wide text-[#F2EBDD]">
               CHESS ACADEMY <span className="text-[#C6A56B]">3D</span>

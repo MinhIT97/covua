@@ -32,7 +32,7 @@ ss -tulnp | grep 8097
 
 ### Bước 1: Tạo file `.env` từ mẫu
 ```bash
-cp .env.docker.example .env
+cp .env.example .env
 ```
 *(Nếu muốn đổi cổng khác `8097`, sửa `APP_HTTP_PORT=` trong `.env`.)*
 
@@ -53,8 +53,8 @@ Khi cả `covua-app` và `covua-nginx` đều ở trạng thái `healthy`:
 
 ## 3. Chạy Qua Cloudflare Tunnel (Tùy Chọn, Giống GymMap)
 
-Nếu bạn trỏ tên miền (ví dụ `chess.domain.com`) qua Cloudflare Tunnel:
-1. Tạo Tunnel mới trong Cloudflare Zero Trust, trỏ Public Hostname tới Service:
+Nếu bạn trỏ tên miền **`https://covua.minhnv.work`** qua Cloudflare Tunnel:
+1. Tạo Tunnel mới trong Cloudflare Zero Trust, trỏ Public Hostname `covua.minhnv.work` tới Service:
    - Type: `HTTP`
    - URL: `nginx:80`
 2. Dán token vào `.env`:

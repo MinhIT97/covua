@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="10" y1="10" x2="150" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#202426" />
+      <stop offset="100%" stop-color="#131517" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="45" y1="24" x2="115" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5CE9E" />
+      <stop offset="50%" stop-color="#C6A56B" />
+      <stop offset="100%" stop-color="#9A7942" />
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="160" rx="16" fill="#151719" />
+  <g transform="translate(16, 16) scale(0.25)">
+    <rect x="16" y="16" width="480" height="480" rx="92" fill="url(#bgGrad)" stroke="#C6A56B" stroke-opacity="0.55" stroke-width="14" />
+    <rect x="242" y="74" width="28" height="74" rx="5" fill="#F2EBDD" />
+    <rect x="219" y="95" width="74" height="26" rx="5" fill="#F2EBDD" />
+    <path d="M196 184C196 154 222 138 256 138C290 138 316 154 316 184L300 226H212L196 184Z" fill="url(#goldGrad)" />
+    <rect x="200" y="224" width="112" height="18" rx="9" fill="#F2EBDD" />
+    <path d="M218 242H294L312 332H200L218 242Z" fill="url(#goldGrad)" />
+    <rect x="174" y="330" width="164" height="24" rx="10" fill="url(#goldGrad)" />
+    <rect x="154" y="356" width="204" height="28" rx="9" fill="#F2EBDD" />
+  </g>
+
+  <text x="168" y="82" fill="#F2EBDD" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" letter-spacing="2">
+    CHESS ACADEMY <tspan fill="#C6A56B">3D</tspan>
+  </text>
+  <text x="170" y="114" fill="#A7A298" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600" letter-spacing="5">
+    LEARN · PLAY · MASTER
+  </text>
+</svg>
