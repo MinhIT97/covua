@@ -18,6 +18,7 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "public/stockfish/**",
+      "public/draco/**",
       "next-env.d.ts",
     ],
   },

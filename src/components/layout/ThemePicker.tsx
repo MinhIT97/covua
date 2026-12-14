@@ -11,12 +11,15 @@ import {
 import { useAcademyStore } from "@/store/useAcademyStore";
 import { BoardThemeId, PieceSkinId, UiThemeId } from "@/types/chess";
 
-const SHORT_BOARD_NAMES: Record<BoardThemeId, string> = {
-  "walnut-maple": "Walnut",
-  "ebony-boxwood": "Ebony",
-  "olive-cream": "Olive",
-  "mahogany-cream": "Mahogany",
-  "nordic-slate": "Slate",
+const SHORT_BOARD_NAMES: Record<BoardThemeId, { en: string; vi: string }> = {
+  "walnut-maple": { en: "Walnut", vi: "Óc Chó" },
+  "ebony-boxwood": { en: "Ebony", vi: "Gỗ Mun" },
+  "olive-cream": { en: "Olive", vi: "Ô-Liu" },
+  "mahogany-cream": { en: "Mahogany", vi: "Gỗ Gụ" },
+  "nordic-slate": { en: "Slate", vi: "Đá Phiến" },
+  "royal-plate": { en: "3D Royal", vi: "3D Huy Hiệu" },
+  "infernal-frost": { en: "3D Fire/Ice", vi: "3D Băng Hỏa" },
+  "ocean-crest": { en: "3D Ocean", vi: "3D Đại Dương" },
 };
 
 const SHORT_PIECE_NAMES: Record<PieceSkinId, { en: string; vi: string }> = {
@@ -152,12 +155,12 @@ export const ThemePicker: React.FC = () => {
             </div>
           </div>
 
-          {/* 5 3D Board Woods */}
+          {/* 8 3D Boards (5 Woods + 3 Sculpted GLB Models) */}
           <div className="mb-4">
             <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted">
-              {locale === "vi" ? "Gỗ bàn cờ" : "Board Wood"}
+              {locale === "vi" ? "Mẫu bàn cờ (Gỗ & 3D Điêu Khắc)" : "Chessboards (Woods & 3D Models)"}
             </div>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5">
               {(Object.keys(BOARD_THEMES) as BoardThemeId[]).map((id) => {
                 const b = BOARD_THEMES[id];
                 const active = boardTheme === id;
@@ -166,26 +169,35 @@ export const ThemePicker: React.FC = () => {
                     key={id}
                     type="button"
                     onClick={() => setBoardTheme(id)}
-                    title={b.name}
-                    className={`flex items-center gap-2 rounded-[5px] border px-2 py-1.5 text-left transition ${
+                    title={locale === "vi" ? b.nameVi ?? b.name : b.name}
+                    className={`flex items-center justify-between gap-2 rounded-[5px] border px-2 py-1.5 text-left transition ${
                       active
                         ? "border-gold bg-surface"
                         : "border-foreground/10 bg-inset hover:border-foreground/25"
                     }`}
                   >
-                    <div className="flex h-5 w-5 shrink-0 overflow-hidden rounded-[3px] border border-foreground/20">
-                      <span
-                        className="h-full w-1/2"
-                        style={{ backgroundColor: b.lightSquare }}
-                      />
-                      <span
-                        className="h-full w-1/2"
-                        style={{ backgroundColor: b.darkSquare }}
-                      />
+                    <div className="flex min-w-0 items-center gap-2">
+                      <div className="flex h-5 w-5 shrink-0 overflow-hidden rounded-[3px] border border-foreground/20">
+                        <span
+                          className="h-full w-1/2"
+                          style={{ backgroundColor: b.lightSquare }}
+                        />
+                        <span
+                          className="h-full w-1/2"
+                          style={{ backgroundColor: b.darkSquare }}
+                        />
+                      </div>
+                      <span className="truncate text-[11px] font-medium text-foreground">
+                        {locale === "vi"
+                          ? SHORT_BOARD_NAMES[id].vi
+                          : SHORT_BOARD_NAMES[id].en}
+                      </span>
                     </div>
-                    <span className="truncate text-[11px] font-medium text-foreground">
-                      {SHORT_BOARD_NAMES[id]}
-                    </span>
+                    {b.isSculptedModel && (
+                      <span className="shrink-0 rounded bg-gold/20 px-1 py-0.5 font-mono text-[9px] font-semibold text-gold">
+                        GLB
+                      </span>
+                    )}
                   </button>
                 );
               })}

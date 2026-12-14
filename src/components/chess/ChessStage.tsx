@@ -4,12 +4,13 @@ import React, { useState } from "react";
 import { Box, Eye, Grid2X2, RotateCcw } from "lucide-react";
 import {
   BoardMap,
+  BoardThemeId,
   CameraPreset,
   PieceColor,
   PieceSkinId,
   Square,
 } from "@/types/chess";
-import { PIECE_SKINS } from "@/lib/chess/themes";
+import { BOARD_THEMES, PIECE_SKINS } from "@/lib/chess/themes";
 import { useAcademyStore } from "@/store/useAcademyStore";
 import { getT } from "@/lib/i18n/translations";
 import { Chessboard3D } from "@/components/chess/Chessboard3D";
@@ -57,6 +58,7 @@ export const ChessStage: React.FC<ChessStageProps> = ({
     showCoordinates,
     setShowCoordinates,
     boardTheme,
+    setBoardTheme,
     pieceSkin,
     setPieceSkin,
   } = useAcademyStore();
@@ -112,11 +114,28 @@ export const ChessStage: React.FC<ChessStageProps> = ({
           </button>
 
           <select
+            value={boardTheme}
+            onChange={(e) => setBoardTheme(e.target.value as BoardThemeId)}
+            aria-label={locale === "vi" ? "Chọn mẫu bàn cờ" : "Select Board"}
+            title={locale === "vi" ? "Đổi mẫu bàn cờ" : "Change Chessboard"}
+            className="max-w-[116px] truncate rounded-[4px] border border-foreground/15 bg-surface px-2 py-1 text-[11px] font-medium text-foreground focus:border-gold focus:outline-none sm:max-w-[138px] sm:text-xs"
+          >
+            {(Object.keys(BOARD_THEMES) as BoardThemeId[]).map((id) => {
+              const b = BOARD_THEMES[id];
+              return (
+                <option key={id} value={id}>
+                  {locale === "vi" ? b.nameVi ?? b.name : b.name}
+                </option>
+              );
+            })}
+          </select>
+
+          <select
             value={pieceSkin}
             onChange={(e) => setPieceSkin(e.target.value as PieceSkinId)}
             aria-label={locale === "vi" ? "Chất liệu quân cờ" : "Piece Material"}
             title={locale === "vi" ? "Đổi chất liệu quân cờ" : "Change Piece Material"}
-            className="max-w-[120px] truncate rounded-[4px] border border-foreground/15 bg-surface px-2 py-1 text-[11px] font-medium text-foreground focus:border-gold focus:outline-none sm:max-w-[148px] sm:text-xs"
+            className="max-w-[116px] truncate rounded-[4px] border border-foreground/15 bg-surface px-2 py-1 text-[11px] font-medium text-foreground focus:border-gold focus:outline-none sm:max-w-[138px] sm:text-xs"
           >
             {(Object.keys(PIECE_SKINS) as PieceSkinId[]).map((id) => {
               const s = PIECE_SKINS[id];

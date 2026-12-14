@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
   Environment,
   Lightformer,
   OrbitControls,
+  useGLTF,
 } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -85,7 +86,7 @@ function getCameraTargetPosition(
     case "black":
       return [0, 9.8, -10.6];
     case "top":
-      return [0, 14.4, 0.6 * sign];
+      return [0, 15.2, 0.65 * sign];
     case "classic":
     default:
       return [2.75 * sign, 9.9, 11.1 * sign];
@@ -222,6 +223,35 @@ const StauntonPieceMesh: React.FC<{
         <meshStandardMaterial color="#27402E" roughness={0.95} />
       </mesh>
     </group>
+  );
+};
+
+const SculptedBoardModel: React.FC<{
+  url: string;
+  position: [number, number, number];
+  rotation: [number, number, number];
+  scale: [number, number, number];
+}> = ({ url, position, rotation, scale }) => {
+  const { scene } = useGLTF(url, "/draco/");
+  const cloned = useMemo(() => {
+    const copy = scene.clone(true);
+    copy.traverse((child) => {
+      if ((child as THREE.Mesh).isMesh) {
+        const mesh = child as THREE.Mesh;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+      }
+    });
+    return copy;
+  }, [scene]);
+
+  return (
+    <primitive
+      object={cloned}
+      position={position}
+      rotation={rotation}
+      scale={scale}
+    />
   );
 };
 
@@ -425,6 +455,10 @@ const BoardScene: React.FC<Chessboard3DProps> = ({
   const activeUiTheme = getSafeUiTheme(uiThemeId);
   const sceneBg = activeUiTheme.bgPrimary;
 
+  const isSculpted = Boolean(theme.isSculptedModel && theme.modelUrl);
+  const plinthY = isSculpted ? -0.68 : -0.44;
+  const ringY = isSculpted ? -0.568 : -0.328;
+
   return (
     <>
       <color attach="background" args={[sceneBg]} />
@@ -510,16 +544,16 @@ const BoardScene: React.FC<Chessboard3DProps> = ({
 
       <group position={[0, -0.2, 0]}>
         {/* Sculpted Grandmaster Studio Table Plinth beneath the Board */}
-        <mesh position={[0, -0.44, 0]} receiveShadow>
-          <cylinderGeometry args={[6.75, 6.95, 0.22, 64]} />
+        <mesh position={[0, plinthY, 0]} receiveShadow>
+          <cylinderGeometry args={[isSculpted ? 7.45 : 6.95, isSculpted ? 7.65 : 7.15, 0.22, 64]} />
           <meshStandardMaterial
             color={activeUiTheme.isLight ? "#D7CEBC" : "#131518"}
             roughness={0.72}
             metalness={0.08}
           />
         </mesh>
-        <mesh position={[0, -0.328, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[6.64, 6.72, 64]} />
+        <mesh position={[0, ringY, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[isSculpted ? 7.34 : 6.84, isSculpted ? 7.42 : 6.92, 64]} />
           <meshStandardMaterial
             color={theme.frameAccent}
             roughness={0.28}
@@ -527,105 +561,141 @@ const BoardScene: React.FC<Chessboard3DProps> = ({
           />
         </mesh>
 
-        {/* Outer Solid Hardwood Cabinet Frame */}
-        <mesh position={[0, -0.15, 0]} receiveShadow castShadow>
-          <boxGeometry args={[9.15, 0.36, 9.15]} />
-          <meshStandardMaterial
-            map={frameTexture}
-            roughness={0.36}
-            metalness={0.06}
-          />
-        </mesh>
-
-        {/* Gilded Brass Corner Clasps on Cabinet */}
-        {[
-          [-4.46, -4.46],
-          [4.46, -4.46],
-          [-4.46, 4.46],
-          [4.46, 4.46],
-        ].map(([cx, cz], idx) => (
-          <mesh
-            key={`clasp-${idx}`}
-            position={[cx, 0.032, cz]}
-            receiveShadow
-            castShadow
+        {isSculpted ? (
+          <Suspense
+            fallback={
+              <mesh position={[0, -0.15, 0]} receiveShadow>
+                <boxGeometry args={[9.15, 0.36, 9.15]} />
+                <meshStandardMaterial color={theme.frameWood} roughness={0.6} />
+              </mesh>
+            }
           >
-            <boxGeometry args={[0.32, 0.024, 0.32]} />
+            <SculptedBoardModel
+              url={theme.modelUrl!}
+              position={theme.modelPosition ?? [0, 0, 0]}
+              rotation={theme.modelRotation ?? [0, 0, 0]}
+              scale={theme.modelScale ?? [5.35, 5.35, 5.35]}
+            />
+          </Suspense>
+        ) : (
+          <>
+            {/* Outer Solid Hardwood Cabinet Frame */}
+            <mesh position={[0, -0.15, 0]} receiveShadow castShadow>
+              <boxGeometry args={[9.15, 0.36, 9.15]} />
+              <meshStandardMaterial
+                map={frameTexture}
+                roughness={0.36}
+                metalness={0.06}
+              />
+            </mesh>
+
+            {/* Gilded Brass Corner Clasps on Cabinet */}
+            {[
+              [-4.46, -4.46],
+              [4.46, -4.46],
+              [-4.46, 4.46],
+              [4.46, 4.46],
+            ].map(([cx, cz], idx) => (
+              <mesh
+                key={`clasp-${idx}`}
+                position={[cx, 0.032, cz]}
+                receiveShadow
+                castShadow
+              >
+                <boxGeometry args={[0.32, 0.024, 0.32]} />
+                <meshStandardMaterial
+                  color={theme.frameAccent}
+                  roughness={0.24}
+                  metalness={0.82}
+                />
+              </mesh>
+            ))}
+
+            {/* Subtle Brass Inlay Trim around the 8x8 playing field */}
+            <mesh position={[0, 0.031, 0]} receiveShadow>
+              <boxGeometry args={[8.14, 0.014, 8.14]} />
+              <meshStandardMaterial
+                color={theme.frameAccent}
+                roughness={0.26}
+                metalness={0.78}
+              />
+            </mesh>
+
+            {/* Coordinate Labels on Frame */}
+            {showCoordinates &&
+              FILES.map((file, idx) => {
+                const x = idx - 3.5;
+                const tex = getCoordinateLabelTexture(file);
+                return (
+                  <React.Fragment key={`coord-file-${file}`}>
+                    <mesh
+                      position={[x, 0.036, 4.31]}
+                      rotation={[-Math.PI / 2, 0, 0]}
+                    >
+                      <planeGeometry args={[0.36, 0.36]} />
+                      <meshBasicMaterial map={tex} transparent opacity={0.85} />
+                    </mesh>
+                    <mesh
+                      position={[x, 0.036, -4.31]}
+                      rotation={[-Math.PI / 2, 0, Math.PI]}
+                    >
+                      <planeGeometry args={[0.36, 0.36]} />
+                      <meshBasicMaterial map={tex} transparent opacity={0.55} />
+                    </mesh>
+                  </React.Fragment>
+                );
+              })}
+
+            {showCoordinates &&
+              RANKS.map((rankLabel, idx) => {
+                const rankNum = 8 - idx;
+                const z = 3.5 - (rankNum - 1);
+                const tex = getCoordinateLabelTexture(rankLabel);
+                return (
+                  <React.Fragment key={`coord-rank-${rankLabel}`}>
+                    <mesh
+                      position={[-4.31, 0.036, z]}
+                      rotation={[-Math.PI / 2, 0, 0]}
+                    >
+                      <planeGeometry args={[0.36, 0.36]} />
+                      <meshBasicMaterial map={tex} transparent opacity={0.85} />
+                    </mesh>
+                    <mesh
+                      position={[4.31, 0.036, z]}
+                      rotation={[-Math.PI / 2, 0, Math.PI]}
+                    >
+                      <planeGeometry args={[0.36, 0.36]} />
+                      <meshBasicMaterial map={tex} transparent opacity={0.55} />
+                    </mesh>
+                  </React.Fragment>
+                );
+              })}
+          </>
+        )}
+
+        {/* Optional Inlaid Brass Trim for Sculpted Boards with Overlaid Grid */}
+        {isSculpted && theme.useInlaidGridOverlay && (
+          <mesh position={[0, 0.036, 0]} receiveShadow>
+            <boxGeometry args={[8.16, 0.018, 8.16]} />
             <meshStandardMaterial
               color={theme.frameAccent}
-              roughness={0.24}
-              metalness={0.82}
+              roughness={0.34}
+              metalness={0.55}
             />
           </mesh>
-        ))}
+        )}
 
-        {/* Subtle Brass Inlay Trim around the 8x8 playing field */}
-        <mesh position={[0, 0.031, 0]} receiveShadow>
-          <boxGeometry args={[8.14, 0.014, 8.14]} />
-          <meshStandardMaterial
-            color={theme.frameAccent}
-            roughness={0.26}
-            metalness={0.78}
-          />
-        </mesh>
-
-        {/* Coordinate Labels on Frame */}
-        {showCoordinates &&
-          FILES.map((file, idx) => {
-            const x = idx - 3.5;
-            const tex = getCoordinateLabelTexture(file);
-            return (
-              <React.Fragment key={`coord-file-${file}`}>
-                <mesh
-                  position={[x, 0.036, 4.31]}
-                  rotation={[-Math.PI / 2, 0, 0]}
-                >
-                  <planeGeometry args={[0.36, 0.36]} />
-                  <meshBasicMaterial map={tex} transparent opacity={0.85} />
-                </mesh>
-                <mesh
-                  position={[x, 0.036, -4.31]}
-                  rotation={[-Math.PI / 2, 0, Math.PI]}
-                >
-                  <planeGeometry args={[0.36, 0.36]} />
-                  <meshBasicMaterial map={tex} transparent opacity={0.55} />
-                </mesh>
-              </React.Fragment>
-            );
-          })}
-
-        {showCoordinates &&
-          RANKS.map((rankLabel, idx) => {
-            const rankNum = 8 - idx;
-            const z = 3.5 - (rankNum - 1);
-            const tex = getCoordinateLabelTexture(rankLabel);
-            return (
-              <React.Fragment key={`coord-rank-${rankLabel}`}>
-                <mesh
-                  position={[-4.31, 0.036, z]}
-                  rotation={[-Math.PI / 2, 0, 0]}
-                >
-                  <planeGeometry args={[0.36, 0.36]} />
-                  <meshBasicMaterial map={tex} transparent opacity={0.85} />
-                </mesh>
-                <mesh
-                  position={[4.31, 0.036, z]}
-                  rotation={[-Math.PI / 2, 0, Math.PI]}
-                >
-                  <planeGeometry args={[0.36, 0.36]} />
-                  <meshBasicMaterial map={tex} transparent opacity={0.55} />
-                </mesh>
-              </React.Fragment>
-            );
-          })}
-
-        {/* 64 Inlaid Wooden Squares */}
+        {/* 64 Squares (Wooden Boxes, Overlaid Inlaid Tiles, or Transparent Planes for Sculpted GLBs) */}
         {squares.map(({ sq, x, z, light }) => {
-          const tex = getWoodTexture(
-            light ? theme.lightSquare : theme.darkSquare,
-            sq,
-            light ? 12 : 16
-          );
+          const useTransparentSculptedSquares =
+            isSculpted && !theme.useInlaidGridOverlay;
+          const tex = useTransparentSculptedSquares
+            ? null
+            : getWoodTexture(
+                light ? theme.lightSquare : theme.darkSquare,
+                sq,
+                light ? 12 : 16
+              );
           const isSelected = selectedSquare === sq;
           const isLegal = legalSet.has(sq);
           const isLast = lastMove?.from === sq || lastMove?.to === sq;
@@ -637,39 +707,102 @@ const BoardScene: React.FC<Chessboard3DProps> = ({
 
           return (
             <group key={sq} position={[x, 0, z]}>
-              <mesh
-                position={[0, 0.025, 0]}
-                receiveShadow
-                onPointerOver={(e) => {
-                  if (!interactive) return;
-                  e.stopPropagation();
-                  setHoveredSquare(sq);
-                }}
-                onPointerOut={() => {
-                  if (hoveredSquare === sq) setHoveredSquare(null);
-                }}
-                onPointerDown={(e) => handleSquarePointerDown(sq, e)}
-                onPointerUp={(e) => handleSquarePointerUp(sq, e)}
-              >
-                <boxGeometry args={[0.996, 0.055, 0.996]} />
-                <meshStandardMaterial
-                  map={tex}
-                  roughness={light ? 0.38 : 0.32}
-                  metalness={0.03}
-                  emissive={
-                    isCheck
-                      ? "#B33939"
-                      : isSelected
-                        ? "#C6A56B"
-                        : isHovered
-                          ? "#C6A56B"
+              {useTransparentSculptedSquares ? (
+                <mesh
+                  position={[0, 0.053, 0]}
+                  rotation={[-Math.PI / 2, 0, 0]}
+                  onPointerOver={(e) => {
+                    if (!interactive) return;
+                    e.stopPropagation();
+                    setHoveredSquare(sq);
+                  }}
+                  onPointerOut={() => {
+                    if (hoveredSquare === sq) setHoveredSquare(null);
+                  }}
+                  onPointerDown={(e) => handleSquarePointerDown(sq, e)}
+                  onPointerUp={(e) => handleSquarePointerUp(sq, e)}
+                >
+                  <planeGeometry args={[0.98, 0.98]} />
+                  <meshBasicMaterial
+                    color={
+                      isCheck
+                        ? "#C26B63"
+                        : isSelected || isHovered
+                          ? "#D6B26B"
                           : "#000000"
-                  }
-                  emissiveIntensity={
-                    isCheck ? 0.42 : isSelected ? 0.25 : isHovered ? 0.12 : 0
-                  }
-                />
-              </mesh>
+                    }
+                    transparent
+                    opacity={
+                      isCheck ? 0.45 : isSelected ? 0.32 : isHovered ? 0.16 : 0
+                    }
+                  />
+                </mesh>
+              ) : isSculpted && theme.useInlaidGridOverlay ? (
+                <mesh
+                  position={[0, 0.041, 0]}
+                  receiveShadow
+                  onPointerOver={(e) => {
+                    if (!interactive) return;
+                    e.stopPropagation();
+                    setHoveredSquare(sq);
+                  }}
+                  onPointerOut={() => {
+                    if (hoveredSquare === sq) setHoveredSquare(null);
+                  }}
+                  onPointerDown={(e) => handleSquarePointerDown(sq, e)}
+                  onPointerUp={(e) => handleSquarePointerUp(sq, e)}
+                >
+                  <boxGeometry args={[0.996, 0.022, 0.996]} />
+                  <meshStandardMaterial
+                    map={tex ?? undefined}
+                    color={
+                      isCheck
+                        ? "#D97B73"
+                        : isSelected
+                          ? "#E6CB8E"
+                          : isHovered
+                            ? "#F0DEC0"
+                            : "#FFFFFF"
+                    }
+                    roughness={0.42}
+                    metalness={0.05}
+                  />
+                </mesh>
+              ) : (
+                <mesh
+                  position={[0, 0.025, 0]}
+                  receiveShadow
+                  onPointerOver={(e) => {
+                    if (!interactive) return;
+                    e.stopPropagation();
+                    setHoveredSquare(sq);
+                  }}
+                  onPointerOut={() => {
+                    if (hoveredSquare === sq) setHoveredSquare(null);
+                  }}
+                  onPointerDown={(e) => handleSquarePointerDown(sq, e)}
+                  onPointerUp={(e) => handleSquarePointerUp(sq, e)}
+                >
+                  <boxGeometry args={[0.996, 0.055, 0.996]} />
+                  <meshStandardMaterial
+                    map={tex ?? undefined}
+                    roughness={light ? 0.38 : 0.32}
+                    metalness={0.03}
+                    emissive={
+                      isCheck
+                        ? "#B33939"
+                        : isSelected
+                          ? "#C6A56B"
+                          : isHovered
+                            ? "#C6A56B"
+                            : "#000000"
+                    }
+                    emissiveIntensity={
+                      isCheck ? 0.42 : isSelected ? 0.25 : isHovered ? 0.12 : 0
+                    }
+                  />
+                </mesh>
+              )}
 
               {/* Last Move Subtle Overlay */}
               {isLast && !isSelected && (

@@ -25,7 +25,10 @@ export type BoardThemeId =
   | "ebony-boxwood"
   | "olive-cream"
   | "mahogany-cream"
-  | "nordic-slate";
+  | "nordic-slate"
+  | "royal-plate"
+  | "infernal-frost"
+  | "ocean-crest";
 export type PieceSkinId =
   | "tournament-staunton"
   | "rosewood-ivory"
@@ -44,12 +47,20 @@ export type PieceMaterialKind =
 export interface BoardTheme {
   id: BoardThemeId;
   name: string;
+  nameVi?: string;
   description: string;
+  descriptionVi?: string;
   lightSquare: string;
   darkSquare: string;
   frameWood: string;
   frameAccent: string;
   unlockLevel: number;
+  isSculptedModel?: boolean;
+  modelUrl?: string;
+  modelRotation?: [number, number, number];
+  modelScale?: [number, number, number];
+  modelPosition?: [number, number, number];
+  useInlaidGridOverlay?: boolean;
 }
 
 export interface PieceSkin {

@@ -308,11 +308,22 @@ export default function DashboardPage() {
                           />
                         </div>
                         <div>
-                          <div className="text-sm font-semibold text-foreground">
-                            {theme.name}
+                          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                            <span>
+                              {locale === "vi"
+                                ? theme.nameVi ?? theme.name
+                                : theme.name}
+                            </span>
+                            {theme.isSculptedModel && (
+                              <span className="rounded bg-gold/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-gold">
+                                3D MODEL
+                              </span>
+                            )}
                           </div>
                           <div className="text-xs text-muted">
-                            {theme.description}
+                            {locale === "vi"
+                              ? theme.descriptionVi ?? theme.description
+                              : theme.description}
                           </div>
                         </div>
                       </div>

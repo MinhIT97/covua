@@ -41,3 +41,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw unoptimized 3D source assets (use optimized models in /public/models/boards)
+/public/assest/

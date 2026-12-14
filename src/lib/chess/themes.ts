@@ -199,8 +199,11 @@ export const BOARD_THEMES: Record<BoardThemeId, BoardTheme> = {
   "walnut-maple": {
     id: "walnut-maple",
     name: "Walnut & Maple",
+    nameVi: "Óc Chó & Phong Cổ Điển",
     description:
       "Classic European tournament cabinet in warm American walnut and figured maple.",
+    descriptionVi:
+      "Bàn cờ gỗ óc chó Mỹ phối gỗ phong chuẩn giải đấu châu Âu.",
     lightSquare: "#DFC9A6",
     darkSquare: "#7B5338",
     frameWood: "#472E1E",
@@ -210,8 +213,11 @@ export const BOARD_THEMES: Record<BoardThemeId, BoardTheme> = {
   "ebony-boxwood": {
     id: "ebony-boxwood",
     name: "Ebony & Boxwood",
+    nameVi: "Gỗ Mun & Hoàng Dương",
     description:
       "Deep matte ebony contrasting with pale satin boxwood and brass inlays.",
+    descriptionVi:
+      "Gỗ mun đen lì tương phản với gỗ hoàng dương sáng và viền đồng.",
     lightSquare: "#E8D9BE",
     darkSquare: "#2D2926",
     frameWood: "#1E1B19",
@@ -221,7 +227,10 @@ export const BOARD_THEMES: Record<BoardThemeId, BoardTheme> = {
   "olive-cream": {
     id: "olive-cream",
     name: "Academy Olive & Cream",
+    nameVi: "Ô-Liu & Kem Học Viện",
     description: "Muted sagewood board inspired by classic European clubs.",
+    descriptionVi:
+      "Gỗ xanh xô thơm dịu mắt lấy cảm hứng từ các CLB cờ truyền thống.",
     lightSquare: "#EAE3D2",
     darkSquare: "#5C6E58",
     frameWood: "#2A302B",
@@ -231,8 +240,11 @@ export const BOARD_THEMES: Record<BoardThemeId, BoardTheme> = {
   "mahogany-cream": {
     id: "mahogany-cream",
     name: "Royal Mahogany",
+    nameVi: "Gỗ Gụ Hoàng Gia",
     description:
       "Lustrous reddish mahogany paired with warm parchment maple squares.",
+    descriptionVi:
+      "Gỗ gụ đỏ bóng ấm kết hợp ô gỗ phong màu giấy ngà.",
     lightSquare: "#EAD8BF",
     darkSquare: "#6E3526",
     frameWood: "#3B1B13",
@@ -242,13 +254,75 @@ export const BOARD_THEMES: Record<BoardThemeId, BoardTheme> = {
   "nordic-slate": {
     id: "nordic-slate",
     name: "Nordic Ash & Slate",
+    nameVi: "Đá Phiến & Tần Bì",
     description:
       "Architectural cool slate squares set inside pale smoked ash framing.",
+    descriptionVi:
+      "Ô đá phiến xám lạnh nằm trong khung gỗ tần bì xông khói.",
     lightSquare: "#E2DFD7",
     darkSquare: "#434E5E",
     frameWood: "#222933",
     frameAccent: "#DCB972",
     unlockLevel: 1,
+  },
+  "royal-plate": {
+    id: "royal-plate",
+    name: "3D Royal Emblem",
+    nameVi: "3D Huy Hiệu Hoàng Gia",
+    description:
+      "Sculpted dark wood and gilded emblem plate chessboard (618 KB optimized).",
+    descriptionVi:
+      "Bàn cờ điêu khắc nổi gắn huy hiệu vàng đồng sang trọng.",
+    lightSquare: "#DFC9A6",
+    darkSquare: "#533624",
+    frameWood: "#2B1B12",
+    frameAccent: "#D6B26B",
+    unlockLevel: 1,
+    isSculptedModel: true,
+    modelUrl: "/models/boards/royal-plate.glb",
+    modelRotation: [-Math.PI / 2, 0, 0],
+    modelScale: [5.08, 5.35, 5.35],
+    modelPosition: [-0.12, -0.065, -0.08],
+    useInlaidGridOverlay: true,
+  },
+  "infernal-frost": {
+    id: "infernal-frost",
+    name: "3D Fire & Frost",
+    nameVi: "3D Băng Hỏa Đối Kháng",
+    description:
+      "Sculpted elemental chessboard contrasting molten ember and glacial frost (727 KB).",
+    descriptionVi:
+      "Bàn cờ điêu khắc Băng & Lửa đối lập đầy kịch tính.",
+    lightSquare: "#B8D6E8",
+    darkSquare: "#783222",
+    frameWood: "#231B1C",
+    frameAccent: "#D6B26B",
+    unlockLevel: 1,
+    isSculptedModel: true,
+    modelUrl: "/models/boards/infernal-frost.glb",
+    modelRotation: [0, 0, 0],
+    modelScale: [5.92, 5.35, 5.69],
+    modelPosition: [0.01, 0.08, 0.06],
+  },
+  "ocean-crest": {
+    id: "ocean-crest",
+    name: "3D Ocean Sanctuary",
+    nameVi: "3D Đại Dương & San Hô",
+    description:
+      "Sculpted oceanic wave-framed chessboard with pearl and teal reliefs (989 KB).",
+    descriptionVi:
+      "Bàn cờ điêu khắc sóng đại dương xanh ngọc và ngà ngọc trai.",
+    lightSquare: "#D8E5E4",
+    darkSquare: "#27535E",
+    frameWood: "#173038",
+    frameAccent: "#D6B26B",
+    unlockLevel: 1,
+    isSculptedModel: true,
+    modelUrl: "/models/boards/ocean-crest.glb",
+    modelRotation: [-Math.PI / 2, 0, 0],
+    modelScale: [6.45, 6.94, 5.45],
+    modelPosition: [0, -0.22, 0.22],
+    useInlaidGridOverlay: true,
   },
 };
 
